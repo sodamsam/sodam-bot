@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-10-25": {
-      "time": "2026-10-25T07:00:40.150128+09:00",
-      "post_id": "18232991707324323",
-      "type": "open"
-    },
     "2026-10-25-evening": {
       "time": "2026-10-25T19:00:39.715259+09:00",
       "post_id": "17995967931046354",
@@ -329,6 +324,13 @@
       "time": "2026-11-30T07:00:43.034456+09:00",
       "post_id": "18138542809663442",
       "type": "benefit"
+    },
+    "2026-11-30-evening": {
+      "time": "2026-11-30T19:00:47.007616+09:00",
+      "post_id": "17938307313146419",
+      "type": "card_prompt",
+      "instagram_id": "18122641415518464",
+      "reel_id": "17962528287016168"
     }
   },
   "used_titles": [
@@ -429,7 +431,7 @@
   ],
   "cycle_index": 6,
   "prompt_seq": 4,
-  "cta_seq": 129,
+  "cta_seq": 130,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -487,7 +489,7 @@
   ],
   "corner_seq": {
     "mistake": 9,
-    "card_prompt": 6,
+    "card_prompt": 7,
     "term": 4,
     "tip": 4,
     "engage": 3
