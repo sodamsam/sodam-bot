@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-10-28": {
-      "time": "2026-10-28T07:00:40.979489+09:00",
-      "post_id": "18029918564879973",
-      "type": "briefing"
-    },
     "2026-11-01": {
       "time": "2026-11-01T09:32:25.112744+09:00",
       "post_id": "18139827304712754",
@@ -335,6 +330,13 @@
       "post_id": "18105117113542994",
       "type": "briefing",
       "instagram_id": "18102679394424368"
+    },
+    "2026-12-03-evening": {
+      "time": "2026-12-03T19:00:56.821530+09:00",
+      "post_id": "17923822524244250",
+      "type": "card_prompt",
+      "instagram_id": "17978789180965272",
+      "reel_id": "18117582782133073"
     }
   },
   "used_titles": [
@@ -435,7 +437,7 @@
   ],
   "cycle_index": 0,
   "prompt_seq": 4,
-  "cta_seq": 135,
+  "cta_seq": 136,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -493,7 +495,7 @@
   ],
   "corner_seq": {
     "mistake": 10,
-    "card_prompt": 7,
+    "card_prompt": 8,
     "term": 5,
     "tip": 4,
     "engage": 3
