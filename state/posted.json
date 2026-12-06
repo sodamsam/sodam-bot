@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-11-06": {
-      "time": "2026-11-06T11:16:57.911269+09:00",
-      "post_id": "18133764398307080",
-      "type": "open"
-    },
     "2026-11-06-evening": {
       "time": "2026-11-06T18:35:28.241804+09:00",
       "post_id": "18137841625637978",
@@ -342,6 +337,11 @@
       "type": "open",
       "instagram_id": "18127960520286736",
       "reel_id": "18141460240654135"
+    },
+    "2026-12-06-evening": {
+      "time": "2026-12-06T19:20:33.134678+09:00",
+      "post_id": "17977514169181126",
+      "type": "mistake"
     }
   },
   "used_titles": [
@@ -442,7 +442,7 @@
   ],
   "cycle_index": 2,
   "prompt_seq": 4,
-  "cta_seq": 141,
+  "cta_seq": 142,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -499,7 +499,7 @@
     "발표"
   ],
   "corner_seq": {
-    "mistake": 10,
+    "mistake": 11,
     "card_prompt": 8,
     "term": 5,
     "tip": 5,
