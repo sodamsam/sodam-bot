@@ -33,6 +33,7 @@ import requests
 import feedparser
 
 import card_news
+import proofread
 import config
 import corners
 import cta
@@ -439,8 +440,8 @@ def _finalize(text, max_blocks):
     text = strip_ai_tells(text)
     text = trim_paragraphs(text, max_blocks=max_blocks)
     text = wrap_lines(text, limit=20)
-    if len(text) > 495:
-        text = text[:492] + "…"
+    if len(text) > 495:   # 스레드 500자 제한: 문장 중간이 아니라 문장·단락 끝에서 줄인다
+        text = proofread.cut_at_sentence(text, 495)
     return text
 
 
@@ -778,7 +779,7 @@ def _parse_point(raw):
     title, desc = [x.strip() for x in raw.split("|", 1)]
     if not title or not desc:
         return None
-    return {"title": title[:22], "desc": desc[:34]}
+    return {"title": title, "desc": desc}   # 글자 수로 자르지 않는다(문장 중간 잘림 방지). 길이는 카드 검사에서 본다
 
 
 def _gen_briefing_draft(item, extra_prompt=""):
@@ -823,6 +824,9 @@ def _gen_briefing_draft(item, extra_prompt=""):
 [카드 작성 규칙]
 - 포인트는 세 개, 각각 '핵심 제목 | 쉬운 설명' 형식(세로선 | 한 개). 제목 16자 이내, 설명 26자 이내
 - 포인트 세 개는 서로 다른 내용: ① 무엇이 나왔나/바뀌었나 ② 누가·어디서 쓸 수 있나(대상·요금제·조건) ③ 알아둘 점이나 한계
+- 기사에 구독료(월 요금·할인·인상), 사용 한도(횟수·시간 제한·초기화), 새 모델 이름이 있으면 그 정보를 포인트에 꼭 넣는다.
+  독자(40~50대)가 "내 요금제에서 뭐가 달라지나"를 바로 알 수 있어야 한다
+- 모든 문구는 맞춤법·띄어쓰기를 지키고, 문장을 중간에 끊거나 말줄임(…)으로 끝내지 않는다
 - 기사에 해당 정보가 없으면 지어내지 말고 "제공 범위는 계정·국가에 따라 달라요"처럼 일반적인 안내로 쓴다
 - [분류]가 '신청 가능'이면 [행동라벨]은 '신청 방법' 또는 '확인할 곳'. 접수 기간·대상·금액은 기사에 적힌 것만 쓰고,
   없으면 [행동]에 "공식 공고문에서 접수 기간과 대상을 꼭 확인하세요"라고 쓴다
@@ -863,12 +867,28 @@ def _gen_briefing_draft(item, extra_prompt=""):
 
     card = {
         "category": category,
-        "headline": headline[:40],
+        "headline": headline,
         "points": points,
         "action_label": label,
-        "action": parts["행동"].strip().splitlines()[0].strip()[:70] if parts["행동"].strip() else "",
+        "action": parts["행동"].strip().splitlines()[0].strip() if parts["행동"].strip() else "",
     }
     return card, _finalize(body, max_blocks=6)
+
+
+def _proofread_card(card):
+    """카드 글자(제목·포인트·행동)의 맞춤법·띄어쓰기·오타를 Gemini로 한 번 교정한다.
+    숫자가 바뀌거나 길이가 크게 달라진 교정은 버리고 원문을 쓴다."""
+    fields = [card.get("headline", ""), card.get("action", "")]
+    for p in card.get("points", []):
+        fields += [p.get("title", ""), p.get("desc", "")]
+    fixed = proofread.proofread_fields(fields, lambda pr: _call_gemini(pr, max_tokens=800))
+    out = dict(card)
+    out["headline"], out["action"] = fixed[0], fixed[1]
+    out["points"] = [{"title": fixed[2 + i * 2], "desc": fixed[3 + i * 2]} for i in range(len(card.get("points", [])))]
+    changed = [f"{a} → {b}" for a, b in zip(fields, fixed) if a != b]
+    if changed:
+        print(f"[교정] 카드 문구 {len(changed)}곳 고침: {changed}")
+    return out
 
 
 def _card_text(card):
@@ -915,7 +935,7 @@ def _finish_briefing(briefing_item, briefing_draft, date_str):
         pub_dt_kst = datetime.datetime.fromtimestamp(pub_ts, tz=KST)
         card["date"] = f"{pub_dt_kst.month}월 {pub_dt_kst.day}일"
         pub_date = card["date"]
-        briefing_text = _finalize(f"{briefing_text}\n\n※ {pub_date} 기사 기준 소식이에요", max_blocks=7)
+        briefing_text = proofread.cut_at_sentence(briefing_text, 495, tail=f"※ {pub_date} 기사 기준 소식이에요")
     if briefing_item.get("source"):
         suffix = f" ({pub_dt_kst.month}/{pub_dt_kst.day})" if pub_ts else ""
         card["source"] = f"{briefing_item['source']}{suffix}"
@@ -936,25 +956,30 @@ def write_briefing_post(item, now_kst):
     source_text = _briefing_source_text(item)
 
     problems = []
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         extra = ""
-        if attempt == 2:
+        if attempt >= 2:
             extra = f"""
 
 [경고 — 직전 시도에서 발견된 문제]
-아래 표현은 기사에 근거가 없거나 형식이 틀렸습니다. 절대 다시 쓰지 마세요: {problems}
+아래는 직전 글의 문제입니다(근거 없는 표현, 형식 오류, 카드 칸을 넘는 긴 문구, 잘린 문장 등). 모두 고쳐서 다시 쓰세요: {problems}
+카드 칸을 넘는다는 지적이 있으면 그 문구를 뜻은 살리고 더 짧게 쓰세요. 말줄임(…)으로 끝내지 마세요.
 숫자, 기관명, 날짜, 가격은 기사에 글자 그대로 적힌 것만 옮겨 적으세요. 기사에 없으면 언급하지 마세요."""
         card, text = _gen_briefing_draft(item, extra_prompt=extra)
         if not card:
             problems = ["출력 형식(마커·포인트 '제목 | 설명')을 정확히 지킬 것"]
             continue
+        card = _proofread_card(card)
         problems = find_fabrications(text + " " + _card_text(card), source_text)
+        problems += proofread.card_text_issues(card)
+        problems += proofread.find_text_issues(text, "본문")
+        problems += card_news.news_card_problems(card)
         if not problems:
             print(f"[브리핑 검증] {attempt}차 통과")
             return card, text
         print(f"[브리핑 검증] {attempt}차 실패 — 문제: {problems}")
 
-    print(f"[브리핑 검증] 2차도 실패 — 문제: {problems} → 브리핑 포기, howto로 대체")
+    print(f"[브리핑 검증] 3차도 실패 — 문제: {problems} → 브리핑 포기, howto로 대체")
     return None
 
 
