@@ -4,19 +4,24 @@
   "publish_at": "보류",
   "created": "2026-12-09T22:50:00+09:00",
   "images": [
-    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_1.jpg",
-    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_2.jpg",
-    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_3.jpg",
-    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_4.jpg",
-    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_5.jpg"
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_1.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_2.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_3.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_4.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_5.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/news_2026-12-10_v2_6.jpg"
   ],
   "threads": {
     "parts": [
-      "AI 구독 중이라면 이번 주에 꼭 챙길 소식 4가지예요 ✨\n\n1. 클로드 유료 회원(Pro·Max·Ultra·Team)은 사용 한도를 무료로 한 번 초기화할 수 있어요. 한국 시간 12월 11일 오전 7시까지, 설정 > 사용량에서 누르면 돼요.\n\n2. 챗GPT 플러스·프로·비즈니스는 12월부터 채팅과 코덱스가 한도 하나를 함께 써요. 인스턴트 채팅은 한도에서 빠져요.\n\n3. 클로드 요금제는 Pro 월 20달러, Max 100달러, Ultra 200달러예요(세금 별도).\n\n4. 정부의 전 국민 무료 AI '모두의 AI'가 12월 15일 나와요. 에이닷올, 톡톡박사, 이음큐브 세 가지예요.\n\n내 요금제에 해당하는 소식만 골라 확인해 보세요.\n\n※ 12월 9일 기준 소식이에요"
+      "클로드나 챗GPT를 돈 내고 쓰고 계시면 이번 주에 확인할 게 있어요.\n\n특히 클로드 유료 회원은 내일(11일 금요일) 오전 7시가 지나면 받을 수 있던 걸 놓쳐요.\n\n카드 6장에 요금제별로 정리했어요. 자세한 내용은 아래 댓글에 하나씩 적어 둘게요 📌",
+      "1. 클로드 사용 한도 무료 초기화\n\nPro, Max, Ultra, Team 유료 회원에게 한도 초기화가 한 번 주어졌어요. 누르면 5시간 한도와 주간 한도가 둘 다 처음으로 돌아가요.\n\n앤트로픽은 11월 10일 공지에서 한도를 의도보다 많이 쓰게 만든 작은 문제들을 고쳤다며 이 초기화를 줬어요.\n\n설정 > 사용량(Usage)에 들어가면 초기화 버튼이 있어요. 한 번 누르면 되돌릴 수 없고, 먼저 해지하거나 낮은 요금제로 바꾸면 사라져요. 마감은 한국 시간 12월 11일 오전 7시예요.",
+      "2. 챗GPT 플러스 사용량, 코덱스와 하나로\n\n12월부터 플러스, 프로, 비즈니스 요금제는 채팅과 코덱스(코딩 도구)가 사용량 하나를 같이 써요.\n\n다만 고급 모델로 긴 작업을 시키면 더 빨리 줄어들어요. 인스턴트(Instant) 모델 채팅은 이 한도에서 빠져요.\n\n정확한 적용 날짜는 OpenAI가 아직 밝히지 않았어요. 남은 양과 초기화 시각은 설정 > 사용량에서 볼 수 있어요.",
+      "3. 클로드 요금제, 지금 얼마인지\n\n공식 요금 페이지 기준(세금 별도)이에요.\n무료는 0원이고 소넷·하이쿠 모델을 써요.\nPro는 월 20달러, 1년에 한 번 결제하면 월 17달러꼴이에요.\nMax는 월 100달러로 Pro의 5배를 쓰고, 11월에 나온 새 모델 페이블 5.2가 포함돼요.\nUltra는 월 200달러예요. 인증된 계정은 5시간 제한이 없고 주간 사용량은 Pro의 10배예요.\n\n하루 몇 번 묻는 정도면 무료나 Pro로 충분해요.",
+      "4. 전 국민 무료 AI '모두의 AI', 15일 출시\n\n정부가 추진하는 서비스로, 14일 과학기술정보통신부 공개 행사를 거쳐 15일에 나와요.\n\nSKT 에이닷올은 앱·웹과 전화·문자로, 카카오 톡톡박사는 카카오톡에서, KT 이음큐브는 TV와 모바일에서 써요. 예약이나 결제 같은 일을 대신 처리하는 게 목표라고 해요.\n\n기본 기능은 무료지만 일부 고급 서비스는 요금이 붙을 수 있다고 하니, 유료 AI를 새로 결제하기 전에 먼저 써 보세요.\n\n※ 12월 10일 기준, 각 회사 공식 안내와 기사로 확인했어요"
     ],
     "tag": "AI뉴스"
   },
   "instagram": {
-    "caption": "AI 구독 중이라면 이번 주에 꼭 챙길 소식 4가지예요 ✨\n\n1. 클로드 유료 회원(Pro·Max·Ultra·Team)은 사용 한도를 무료로 한 번 초기화할 수 있어요. 한국 시간 12월 11일 오전 7시까지, 설정 > 사용량에서 누르면 돼요.\n\n2. 챗GPT 플러스·프로·비즈니스는 12월부터 채팅과 코덱스가 한도 하나를 함께 써요. 인스턴트 채팅은 한도에서 빠져요.\n\n3. 클로드 요금제는 Pro 월 20달러, Max 100달러, Ultra 200달러예요(세금 별도).\n\n4. 정부의 전 국민 무료 AI '모두의 AI'가 12월 15일 나와요. 에이닷올, 톡톡박사, 이음큐브 세 가지예요.\n\n내 요금제에 해당하는 소식만 골라 확인해 보세요.\n\n※ 12월 9일 기준 소식이에요\n\n#AI뉴스 #챗GPT #클로드 #AI구독 #AI요금제 #모두의AI #소담AI랩"
+    "caption": "AI 구독 중이면 이번 주 꼭 챙길 소식 4가지예요 📌\n\n1. 클로드 유료 회원(Pro·Max·Ultra·Team)은 사용 한도를 무료로 한 번 초기화할 수 있어요. 설정 > 사용량에서 누르면 5시간·주간 한도가 처음으로 돌아가요. 마감은 한국 시간 12월 11일(금) 오전 7시예요.\n\n2. 챗GPT 플러스·프로·비즈니스는 12월부터 채팅과 코덱스가 사용량 하나를 같이 써요. 인스턴트 모델 채팅은 이 한도에서 빠져요.\n\n3. 클로드 요금제는 Pro 월 20달러(1년 결제 시 월 17달러), Max 100달러, Ultra 200달러예요. 세금은 별도예요.\n\n4. 정부가 추진하는 전 국민 무료 AI '모두의 AI'가 15일에 나와요. SKT 에이닷올, 카카오 톡톡박사, KT 이음큐브 세 가지예요.\n\n마지막 장 체크리스트를 저장해 두고 11일 아침 전에 한 번 더 열어 보세요.\n\n※ 12월 10일 기준, 공식 안내와 기사로 확인했어요\n\n#AI뉴스 #챗GPT #클로드 #AI구독 #AI요금제 #모두의AI #AI활용 #소담AI랩"
   }
 }
