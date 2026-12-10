@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-11-10-evening": {
-      "time": "2026-11-10T19:00:46.977989+09:00",
-      "post_id": "18110710934231498",
-      "type": "term"
-    },
     "2026-11-11": {
       "time": "2026-11-11T07:00:47.846640+09:00",
       "post_id": "18421768222088424",
@@ -343,6 +338,11 @@
       "time": "2026-12-10T07:00:44.224388+09:00",
       "post_id": "18661308145059721",
       "type": "open"
+    },
+    "2026-12-10-evening": {
+      "time": "2026-12-10T19:00:51.348396+09:00",
+      "post_id": "18122276170803442",
+      "type": "card_prompt"
     }
   },
   "used_titles": [
@@ -444,7 +444,7 @@
   ],
   "cycle_index": 4,
   "prompt_seq": 4,
-  "cta_seq": 149,
+  "cta_seq": 150,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -502,7 +502,7 @@
   ],
   "corner_seq": {
     "mistake": 12,
-    "card_prompt": 9,
+    "card_prompt": 10,
     "term": 6,
     "tip": 5,
     "engage": 4
