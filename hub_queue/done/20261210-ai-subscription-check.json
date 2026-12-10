@@ -24,6 +24,16 @@
   "instagram": {
     "caption": "AI 구독 중이면 이번 주 꼭 챙길 소식 4가지예요 📌\n\n1. 클로드 유료 회원(Pro·Max·Ultra·Team)은 사용 한도를 무료로 한 번 초기화할 수 있어요. 설정 > 사용량에서 누르면 5시간·주간 한도가 처음으로 돌아가요. 마감은 한국 시간 12월 11일(금) 오전 7시예요.\n\n2. 챗GPT 플러스·프로·비즈니스는 12월부터 채팅과 코덱스가 사용량 하나를 같이 써요. 인스턴트 모델 채팅은 이 한도에서 빠져요.\n\n3. 클로드 요금제는 Pro 월 20달러(1년 결제 시 월 17달러), Max 100달러, Ultra 200달러예요. 세금은 별도예요.\n\n4. 정부가 추진하는 전 국민 무료 AI '모두의 AI'가 15일에 나와요. SKT 에이닷올, 카카오 톡톡박사, KT 이음큐브 세 가지예요.\n\n마지막 장 체크리스트를 저장해 두고 11일 아침 전에 한 번 더 열어 보세요.\n\n※ 12월 10일 기준, 공식 안내와 기사로 확인했어요\n\n#AI뉴스 #챗GPT #클로드 #AI구독 #AI요금제 #모두의AI #AI활용 #소담AI랩"
   },
-  "results": {},
-  "started": "2026-12-10T11:48:39+09:00"
+  "results": {
+    "threads": {
+      "ok": true,
+      "post_id": "18145059493633172"
+    },
+    "instagram": {
+      "ok": false,
+      "error": "Instagram GET /me 실패: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"Az4Z2k5RAxjrAIx5ej2srCx"
+    }
+  },
+  "started": "2026-12-10T11:48:39+09:00",
+  "finished": "2026-12-10T11:49:57+09:00"
 }
