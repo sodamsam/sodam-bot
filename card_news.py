@@ -132,6 +132,7 @@ def _fit(draw, text, weight, max_width, max_lines, sizes):
     font = _font(sizes[-1], weight)
     lines = _wrap(draw, text, font, max_width)
     if len(lines) > max_lines:
+        print(f"::warning::카드 글자가 {max_lines}줄을 넘어 끝을 줄였습니다: {text[:30]}")
         lines = lines[:max_lines]
         lines[-1] = _ellipsize(draw, lines[-1] + "…", font, max_width)
         if weight == b"Jua":   # Jua 글꼴에는 말줄임표(…) 글자가 없어 마침표 세 개로 바꾼다
@@ -155,6 +156,7 @@ def _fit_block(draw, text, weight, max_width, max_height, sizes, spacing=1.5):
     font, lines, line_h = lay(sizes[-1])
     keep = max(1, int(max_height // line_h))
     if len(lines) > keep:
+        print(f"::warning::카드 글자가 칸을 넘어 끝을 줄였습니다: {(text or '')[:30]}")
         lines = lines[:keep]
         lines[-1] = _ellipsize(draw, lines[-1] + "…", font, max_width)
     return font, lines, line_h
@@ -247,13 +249,114 @@ def _dark_background():
     return Image.blend(base, glow, 0.9).resize((W * S, H * S), Image.BICUBIC)
 
 
+_HEAD_SIZES = (82, 74, 66, 58, 52)
+_POINT_STYLES = (   # (제목 크기, 설명 크기, 제목 줄 간격, 설명 줄 간격)
+    (42, 33, 54, 44),
+    (38, 30, 48, 40),
+    (34, 28, 44, 37),
+)
+_ACTION_SIZES = (38, 34, 31)
+
+
+def _layout_news_card(draw, data):
+    """뉴스 카드의 글자 배치를 계산한다. 글자를 자르지 않고, 안 들어가면 글자를 줄인다.
+
+    반환: (layout dict, problems list). problems가 비어 있으면 모든 글자가 잘림 없이 들어간다.
+    """
+    problems = []
+    inner_w = W - PAD * 2
+
+    # 헤드라인: 3줄 안
+    head = (data.get("headline") or "").strip()
+    head_font, head_lines, head_size = None, [], _HEAD_SIZES[-1]
+    for size in _HEAD_SIZES:
+        head_font = _font(size, b"Black")
+        head_lines = _wrap(draw, head, head_font, inner_w)
+        head_size = size
+        if len(head_lines) <= 3:
+            break
+    if len(head_lines) > 3:
+        problems.append(f"카드제목이 너무 깁니다({len(head)}자) — 더 짧게")
+    y_points = 196 + len(head_lines) * head_size * 1.27 + 34
+
+    # 행동 박스: 3줄 안
+    action = (data.get("action") or "").strip()
+    action_font, action_lines, action_step = None, [], 54
+    if action:
+        for size in _ACTION_SIZES:
+            action_font = _font(size, b"Bold")
+            action_lines = _wrap(draw, action, action_font, inner_w - 72)
+            action_step = int(size * 1.42)
+            if len(action_lines) <= 3:
+                break
+        if len(action_lines) > 3:
+            problems.append(f"행동 문장이 너무 깁니다({len(action)}자) — 더 짧게")
+    action_h = (40 + 44 + len(action_lines) * action_step + 34) if action_lines else 0
+
+    # 핵심 포인트: 제목·설명 각각 2줄 안, 칸 높이 안
+    points = (data.get("points") or [])[:3]
+    footer_h, gap = 120, 22
+    avail = H - y_points - footer_h - (action_h + gap if action_h else 0) - 20
+    n = max(1, len(points))
+    row_h = min(220, (avail - gap * (n - 1)) // n)
+    tmax = W - PAD - 32 - (PAD + 132)
+    chosen = None
+    for ts, ds, tg, dg in _POINT_STYLES:
+        tf, df = _font(ts, b"ExtraBold"), _font(ds, b"Medium")
+        rows = []
+        ok = True
+        for p in points:
+            tl = _wrap(draw, (p.get("title") or "").strip(), tf, tmax)
+            dl = _wrap(draw, (p.get("desc") or "").strip(), df, tmax)
+            block = len(tl) * tg + len(dl) * dg + 6
+            if len(tl) > 2 or len(dl) > 2 or block > row_h - 24:
+                ok = False
+            rows.append((tl, dl))
+        chosen = (tf, df, tg, dg, rows)
+        if ok:
+            break
+    else:
+        for i, p in enumerate(points):
+            problems.append(f"포인트{i + 1}이 칸에 다 안 들어갑니다(제목 {len(p.get('title', ''))}자, 설명 {len(p.get('desc', ''))}자) — 더 짧게")
+        problems = list(dict.fromkeys(problems))
+
+    # 출처 한 줄
+    source = (data.get("source") or "").strip()
+    src_font = _font(28, b"Medium")
+    bw = _tw(draw, HANDLE, _font(32, b"ExtraBold"))
+    if source and _tw(draw, f"출처 {source}", src_font) > inner_w - bw - 40:
+        src_font = _font(24, b"Medium")
+        if _tw(draw, f"출처 {source}", src_font) > inner_w - bw - 40:
+            problems.append("출처 표기가 너무 깁니다")
+
+    return {
+        "head": (head_font, head_lines, head_size), "y_points": y_points,
+        "points": chosen, "row_h": row_h, "gap": gap, "n": n,
+        "action": (action_font, action_lines, action_step, action_h),
+        "src_font": src_font,
+    }, problems
+
+
+def news_card_problems(data):
+    """카드 글자가 잘림 없이 다 들어가는지 미리 확인한다. 문제 목록(빈 목록이면 통과)."""
+    img = Image.new("RGB", (W * S, H * S))
+    _, problems = _layout_news_card(ImageDraw.Draw(img), data)
+    return problems
+
+
 def generate_news_card(data, out_path):
-    """카드 데이터(dict)로 검정 뉴스 카드 PNG를 만들어 out_path에 저장한다."""
+    """카드 데이터(dict)로 검정 뉴스 카드 PNG를 만들어 out_path에 저장한다.
+
+    글자는 자르지 않는다(말줄임 없음). 길면 글자 크기를 줄여 맞춘다.
+    발행 전에는 news_card_problems()로 다 들어가는지 확인해 두는 것이 원칙이다.
+    """
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     t = DARK
     img = _dark_background()
     draw = ImageDraw.Draw(img)
-    inner_w = W - PAD * 2
+    lay, problems = _layout_news_card(draw, data)
+    if problems:
+        print(f"::warning::뉴스 카드 글자가 칸을 넘칩니다: {problems}")
 
     # ① 상단: 분류 뱃지 + 기준일
     y = 78
@@ -263,38 +366,19 @@ def generate_news_card(data, out_path):
         _text(draw, (W - PAD, y + 32), f"{date_text} 기준", _font(30, b"Medium"), t["sub"], anchor="rm")
 
     # ② 헤드라인
-    y = 196
-    head_font, head_lines, head_size = _fit(draw, data["headline"], b"Black", inner_w, 3, (82, 74, 66, 58))
-    y = _headline(draw, head_lines, head_font, head_size, PAD, y, t, 1.27) + 34
+    head_font, head_lines, head_size = lay["head"]
+    _headline(draw, head_lines, head_font, head_size, PAD, 196, t, 1.27)
+    y = lay["y_points"]
 
-    # ③ 핵심 포인트 (최대 3개) — 행동 박스 높이를 먼저 계산해 남는 공간을 나눠 준다
-    points = (data.get("points") or [])[:3]
-    action = (data.get("action") or "").strip()
-    action_font = _font(38, b"Bold")
-    action_lines = _wrap(draw, action, action_font, inner_w - 72)[:3] if action else []
-    action_h = (40 + 44 + len(action_lines) * 54 + 34) if action_lines else 0
-    footer_h, gap = 120, 22
-    avail = H - y - footer_h - (action_h + gap if action_h else 0) - 20
-
-    n = max(1, len(points))
-    row_h = min(220, (avail - gap * (n - 1)) // n)
-    tight = row_h < 176   # 헤드라인이 길어 칸이 낮아지면 글자를 줄이고 한 줄씩만 쓴다
-    title_font = _font(38 if tight else 42, b"ExtraBold")
-    desc_font = _font(30 if tight else 33, b"Medium")
+    # ③ 핵심 포인트
+    title_font, desc_font, t_gap, d_gap, rows = lay["points"]
+    row_h, gap = lay["row_h"], lay["gap"]
     num_font = _font(46, b"Black")
-    t_gap, d_gap = (46, 38) if tight else (54, 44)
-    for i, p in enumerate(points):
+    tx = PAD + 132
+    for i, (t_lines, d_lines) in enumerate(rows):
         top = y + i * (row_h + gap)
         _rr(draw, [PAD, top, W - PAD, top + row_h], 30, fill=t["panel"], outline=t["line"], width=2)
         _text(draw, (PAD + 64, top + row_h / 2), f"{i + 1:02d}", num_font, t["accent2"], anchor="mm")
-        tx = PAD + 132
-        tmax = W - PAD - 32 - tx
-        if tight:   # 잘린 줄은 …로 표시
-            t_lines = [_ellipsize(draw, p.get("title", ""), title_font, tmax)]
-            d_lines = [_ellipsize(draw, p.get("desc", ""), desc_font, tmax)]
-        else:
-            t_lines = _wrap(draw, p.get("title", ""), title_font, tmax)[:2]
-            d_lines = _wrap(draw, p.get("desc", ""), desc_font, tmax)[:2]
         block = len(t_lines) * t_gap + len(d_lines) * d_gap + 6
         ty = top + (row_h - block) / 2 - 4
         for ln in t_lines:
@@ -304,9 +388,10 @@ def generate_news_card(data, out_path):
         for ln in d_lines:
             _text(draw, (tx, ty), ln, desc_font, t["sub"])
             ty += d_gap
-    y += n * row_h + (n - 1) * gap + gap
+    y += lay["n"] * row_h + (lay["n"] - 1) * gap + gap
 
     # ④ 행동 박스 (주황 테두리)
+    action_font, action_lines, action_step, action_h = lay["action"]
     if action_lines:
         _rr(draw, [PAD, y, W - PAD, y + action_h], 32, fill=(38, 22, 14), outline=t["accent"], width=3)
         _pill(draw, PAD + 36, y + 28, data.get("action_label", "바로 해보기"), _font(28, b"ExtraBold"), 28,
@@ -314,17 +399,16 @@ def generate_news_card(data, out_path):
         ay = y + 30 + 48 + 14
         for ln in action_lines:
             _text(draw, (PAD + 36, ay), ln, action_font, t["ink"])
-            ay += 54
+            ay += action_step
 
     # ⑤ 하단: 출처 + 계정
     foot_y = H - 92
     draw.line([PAD * S, (foot_y - 26) * S, (W - PAD) * S, (foot_y - 26) * S], fill=t["line"], width=2 * S)
     brand_font = _font(32, b"ExtraBold")
     bw = _tw(draw, HANDLE, brand_font)
-    source = data.get("source", "")
+    source = (data.get("source") or "").strip()
     if source:
-        src_font = _font(28, b"Medium")
-        _text(draw, (PAD, foot_y), _ellipsize(draw, f"출처 {source}", src_font, inner_w - bw - 40), src_font, t["sub"])
+        _text(draw, (PAD, foot_y), f"출처 {source}", lay["src_font"], t["sub"])
     _text(draw, (W - PAD - bw, foot_y - 2), HANDLE, brand_font, t["ink"])
     return _save(img, out_path)
 

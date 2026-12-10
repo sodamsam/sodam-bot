@@ -24,6 +24,9 @@ MIN_SCORE = 6
 
 # 독자가 검색창에 치는 질문에 맞춘 후보 수집 검색어
 QUERIES = [
+    "챗GPT OR 클로드 OR 제미나이 구독료 OR 요금 인상 OR 요금 인하 OR 가격 when:5d",
+    "챗GPT OR 클로드 OR 제미나이 사용 한도 OR 사용량 OR 횟수 제한 when:5d",
+    "챗GPT OR 클로드 OR 제미나이 새 모델 출시 OR 성능 when:5d",
     "챗GPT 새 기능 OR 업데이트 OR 요금제 OR 무료 when:5d",
     "클로드 앤트로픽 새 기능 OR 출시 OR 무료 OR 요금제 when:5d",
     "제미나이 구글 새 기능 OR 무료 OR 요금제 OR 출시 when:5d",
@@ -54,7 +57,9 @@ _PRODUCT_RE = re.compile(r"챗\s?GPT|ChatGPT|오픈AI|OpenAI|클로드|Claude|�
 # (태그, 정규식, 점수): 독자가 실제로 궁금해하는 것. 인스타 해시태그로도 쓴다.
 TERMS = [
     ("AI무료", re.compile(r"무료|공짜|0원"), 3),
-    ("AI요금제", re.compile(r"요금제|구독|가격|할인"), 3),
+    ("AI요금제", re.compile(r"요금제|구독|가격|할인|인상|인하|요금"), 4),
+    ("AI사용한도", re.compile(r"한도|사용량|횟수\s?제한|무제한|초기화"), 4),
+    ("AI새모델", re.compile(r"새\s?모델|신규\s?모델|모델\s?(출시|공개)|GPT-?\d|제미나이\s?\d|클로드\s?[가-힣A-Za-z]*\s?\d"), 3),
     ("AI이벤트", re.compile(r"프로모션|이벤트|혜택|경품"), 2),
     ("AI지원금", re.compile(r"지원금|지원사업|바우처|보조금"), 3),
     ("AI신청", re.compile(r"신청|접수|모집"), 3),
@@ -69,6 +74,9 @@ _ENTERPRISE_RE = re.compile(r"기업용|엔터프라이즈|B2B|대기업|임직�
 _OPINION_RE = re.compile(r"해야\s?(한다|할|합니다)?|높여야|실효성|전망|예상|가능성|우려|논의|검토|진단|칼럼|사설|기고|연구|분석|조사 결과|설문|\d+\s?%")
 # 한 지역 주민만 해당되는 소식("순천시, … 시민 75명 모집")은 대부분의 팔로워와 무관하다
 _LOCAL_RE = re.compile(r"^[가-힣]{2,5}(시|군|구|도)(청|의회)?[,·\s]|^[가-힣]{2,4}(시|군|구)[가-힣]+(센터|재단|진흥원|공단|복지관|도서관|교육청)|[가-힣]{2,5}(시|군|구)\s?(시민|주민)|(시민|주민)\s?\d+\s?명")
+# 요금 소식의 '20% 인하' 같은 퍼센트는 의견·분석이 아니므로 감점하지 않는다
+_PRICE_RE = re.compile(r"요금|구독|가격|할인|인상|인하|한도")
+_OPINION_WORD_RE = re.compile(r"해야\s?(한다|할|합니다)?|높여야|실효성|전망|예상|가능성|우려|논의|검토|진단|칼럼|사설|기고|연구|분석|조사 결과|설문")
 # 독자와 무관하거나 위험한 소식은 점수와 상관없이 제외
 _EXCLUDE_RE = re.compile(
     r"도박|카지노|토토|환금성|주가|급등|급락|목표주가|증시|코스피|코스닥|상장|인수합병|M&A|소송|사망|사고|성범죄|선거|"
@@ -180,7 +188,7 @@ def score_item(title, interest=None, outlets=1):
     if _ENTERPRISE_RE.search(title):
         score -= 3
         why.append("기업용(감점)")
-    if _OPINION_RE.search(title):
+    if _OPINION_RE.search(title) and not (_PRICE_RE.search(title) and not _OPINION_WORD_RE.search(title)):
         score -= 3
         why.append("의견·분석(감점)")
     if _LOCAL_RE.search(title):

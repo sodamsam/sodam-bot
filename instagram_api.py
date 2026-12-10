@@ -14,6 +14,7 @@ Meta 화면에는 앱별 번호와 인스타 계정 번호가 함께 보여 헷�
     배경음악을 영상 파일 안에 미리 넣는다(reel_maker.py)
 """
 import os
+import proofread
 import time
 
 import requests
@@ -84,7 +85,7 @@ def build_caption(text, content_type, tags=None):
     """
     tags = tags or HASHTAGS.get(content_type, DEFAULT_HASHTAGS)
     room = 2200 - len(tags) - 2
-    body = text if len(text) <= room else text[:room - 1] + "…"
+    body = text if len(text) <= room else proofread.cut_at_sentence(text, room)   # 문장 중간에서 자르지 않는다
     return f"{body}\n\n{tags}"
 
 
