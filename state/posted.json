@@ -1,11 +1,5 @@
 {
   "posted": {
-    "2026-11-12-evening": {
-      "time": "2026-11-12T19:00:46.855787+09:00",
-      "post_id": "17977994033944260",
-      "type": "card_prompt",
-      "instagram_id": "18057258422666309"
-    },
     "2026-11-13": {
       "time": "2026-11-13T07:00:45.288451+09:00",
       "post_id": "17907706407656568",
@@ -342,6 +336,11 @@
       "time": "2026-12-12T07:00:52.577264+09:00",
       "post_id": "18391916446237062",
       "type": "benefit"
+    },
+    "2026-12-12-evening": {
+      "time": "2026-12-12T19:00:46.734457+09:00",
+      "post_id": "18020569463751013",
+      "type": "engage"
     }
   },
   "used_titles": [
@@ -444,7 +443,7 @@
   ],
   "cycle_index": 4,
   "prompt_seq": 4,
-  "cta_seq": 153,
+  "cta_seq": 154,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -505,7 +504,7 @@
     "card_prompt": 10,
     "term": 6,
     "tip": 6,
-    "engage": 4
+    "engage": 5
   },
   "news_used": [
     "AP sources: Staff at U.S. center for AI safety are reporting to the White House, raising independence concerns",
