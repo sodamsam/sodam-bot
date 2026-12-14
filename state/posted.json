@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-11-14-evening": {
-      "time": "2026-11-14T18:11:19.779802+09:00",
-      "post_id": "17965489629237917",
-      "type": "engage"
-    },
     "2026-11-15": {
       "time": "2026-11-15T15:46:02.889057+09:00",
       "post_id": "17961676935015967",
@@ -340,6 +335,11 @@
       "time": "2026-12-14T07:00:47.342411+09:00",
       "post_id": "18152099764576178",
       "type": "open"
+    },
+    "2026-12-14-evening": {
+      "time": "2026-12-14T19:00:50.722400+09:00",
+      "post_id": "18113719820307114",
+      "type": "open"
     }
   },
   "used_titles": [
@@ -442,7 +442,7 @@
   ],
   "cycle_index": 5,
   "prompt_seq": 4,
-  "cta_seq": 157,
+  "cta_seq": 158,
   "material_check": {
     "date": "2026-11-28",
     "has_material": false
@@ -493,7 +493,7 @@
     "회의"
   ],
   "published_keywords_migrated": true,
-  "open_seq": 57,
+  "open_seq": 58,
   "lead_seq": 10,
   "howto_used": [
     "발표"
