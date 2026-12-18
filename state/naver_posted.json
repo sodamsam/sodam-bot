@@ -169,11 +169,11 @@
       "keyword": "ai 활용"
     },
     "2026-12-18": {
-      "id": "2026-12-18-2",
-      "title": "AI 활용 교육 왕초보도 따라 하는 첫걸음",
+      "id": "2026-12-18-3",
+      "title": "클로드로 예산표와 트래커 쉽게 만들기",
       "kind": "guide",
-      "keyword": "ai 활용 교육",
-      "service": ""
+      "keyword": "",
+      "service": "클로드"
     }
   },
   "used_keywords": [
@@ -251,9 +251,14 @@
     "ai 활용, 글쓰기가 어려울 때 3분 만에 해결하는 법",
     "구글, '제미나이 4' 캐시 저장에 25% 추가 요금...내년 1월 시행",
     "챗GPT 프롬프트로 그림 쉽게 만드는 법",
-    "AI 활용 교육 왕초보도 따라 하는 첫걸음"
+    "AI 활용 교육 왕초보도 따라 하는 첫걸음",
+    "클로드로 예산표와 트래커 쉽게 만들기",
+    "[클로드] Claude Sheets is now generally available"
   ],
   "tried": {
     "2026-12-18": 4
-  }
+  },
+  "used_updates": [
+    "클로드|2026-12-17|Claude Sheets is now generally available"
+  ]
 }
