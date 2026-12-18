@@ -124,11 +124,24 @@ def test_write_guide_fails_closed_on_made_up_price():
     assert ok and ok["tool"] == "제미나이"
 
 
-def test_research_rejects_unsuitable_news():
-    news = {"title": "기업용 AI 출시", "summary": ""}
-    assert naver_post.research_news(news, search=lambda p: ("부적합\n기업 전용", ["a.com"])) == (None, [])
-    notes = "1. 기능 이름\n" + "설명 " * 120
-    assert naver_post.research_news(news, search=lambda p: (notes, ["openai.com"])) == (notes, ["openai.com"])
+def test_ai_updates_split_and_pick():
+    import datetime
+    import ai_updates
+    src = ai_updates.SOURCES[1]
+    lines = ["메뉴", "Dec 17, 2026", "Dec 17, 2026", "Claude Sheets is now generally available",
+             "Ask for a tracker and Claude builds a working sheet that you and Claude can edit together.",
+             "Dec 16, 2026", "Rust SDK for the Claude API is now available",
+             "Developers can now call the Claude API from Rust with a new official SDK package today.",
+             "Nov 1, 2026", "Old thing", "x" * 80]
+    items = ai_updates.split_entries(lines, src, datetime.date(2026, 12, 4))
+    assert [i["title"] for i in items] == ["Claude Sheets is now generally available", "Rust SDK for the Claude API is now available"]
+    seen = []
+    def judge(p):
+        seen.append(p)
+        return {"suitable": True, "reason": "ok", "feature": "클로드 시트", "notes": "무엇이 됐나: 표를 만들어 줌. " * 5}
+    it, j = ai_updates.pick_update([], judge, items=items)
+    assert it["title"].startswith("Claude Sheets") and len(seen) == 1      # SDK는 판단 전에 걸러짐
+    assert ai_updates.pick_update([it["key"]], judge, items=items) == (None, None)
 
 
 def test_guide_html_puts_step_images_and_copyable_prompt():

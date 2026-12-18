@@ -6,7 +6,7 @@ GitHub Actions에서 돌아 '오늘 올릴 블로그 글 + 이미지'를 만들�
 (네이버는 글쓰기 API가 없어 로그인된 내 브라우저에서만 올릴 수 있다).
 
 2026-12-18부터(기획: docs/09_네이버_따라하기_기획.md)
-  1순위: 한국 뉴스에서 고른 '새로 나온 AI 기능' → Gemini 검색 근거로 공식 사용법 메모 → 보면서 따라 하는 단계 글
+  1순위: 챗GPT·클로드·제미나이 공식 업데이트 페이지(ai_updates.py)에서 개인이 바로 써 볼 새 기능 → 보면서 따라 하는 단계 글
   2순위: 소식·근거가 없으면 네이버 자동완성 검색어로 같은 형식의 따라 하기 글
   그림: naver_cards.py (가로 1280×720 흰 바탕 — 인스타 카드와 다르게)
   예전 함수(write_post·build_html 등)는 지우지 않고 남겨 둔다(테스트·되돌리기용).
@@ -383,39 +383,6 @@ def make_images(d, kind, post_id, now):
 GUIDE_STEPS = (3, 5)
 
 
-def call_gemini_search(prompt):
-    """Gemini + 구글 검색 근거. (메모 글, 참고한 사이트 이름 목록)을 돌려준다."""
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-           f"{config.GEMINI_MODEL}:generateContent")
-    body = {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
-            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 3000}}
-    r = requests.post(url, json=body, headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=150)
-    if not r.ok:
-        raise RuntimeError(f"Gemini 검색 호출 실패: {r.status_code} {r.text[:200]}")
-    cand = (r.json().get("candidates") or [{}])[0]
-    text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts") or [])
-    sources = []
-    for ch in (cand.get("groundingMetadata") or {}).get("groundingChunks") or []:
-        t = str((ch.get("web") or {}).get("title", "")).strip()
-        if t and t not in sources:
-            sources.append(t)
-    return text.strip(), sources[:4]
-
-
-RESEARCH_PROMPT = """아래 [소식]에 나온 AI 새 기능을 공식 발표·공식 도움말 기준으로 찾아보고, 일반 사용자가 따라 할 수 있게 메모해라.
-
-메모 항목(한국어, 확인한 것만, 모르면 '확인 안 됨'):
-1. 기능 이름과 어느 서비스인지
-2. 무엇이 새로 됐는지
-3. 누가 쓸 수 있는지(무료/유료, 한국 사용 가능 여부) — 공식 자료에 적힌 그대로
-4. 켜고 쓰는 방법을 순서대로(화면 메뉴·버튼 이름은 공식 자료에 적힌 그대로, PC 웹 기준)
-5. 주의할 점
-
-일반 개인이 한국에서 오늘 바로 써 볼 수 없는 기능(기업 전용, 개발자 API, 출시 예정, 해외 한정)이면 첫 줄에 '부적합'이라고만 써라.
-
-[소식]
-{source}"""
-
 GUIDE_RULES = """
 연재 「소담쌤 따라하기」 블로그 글을 써라. 독자는 화면 옆에 이 글을 띄워 놓고 한 단계씩 보면서 그대로 따라 한다.
 
@@ -444,9 +411,9 @@ JSON 하나로만 답하라. 키: title, tool, what_new, when_to_use, ready, ste
 
 GUIDE_NEWS_PROMPT = PERSONA + GUIDE_RULES + """
 
-아래 [근거 메모]에 적힌 사실과 사용 방법만 쓴다. 이용 조건이 메모에 '확인 안 됨'이면 "자세한 이용 조건은 공식 안내를 확인해 주세요"라고 쓴다.
+아래 [공식 업데이트]와 [근거 메모]에 적힌 사실과 사용 방법만 쓴다. 이용 조건이 메모에 '확인 안 됨'이면 "자세한 이용 조건은 공식 안내를 확인해 주세요"라고 쓴다.
 
-[소식]
+[공식 업데이트]
 {news}
 
 [근거 메모]
@@ -548,20 +515,6 @@ def write_guide(news=None, notes="", keyword=None, llm=call_gemini_json):
                  + (f"형식 문제: {', '.join(problems)}. " if problems else "")
                  + (f"다음 표현은 근거가 없으니 빼라: {', '.join(claims[:12])}." if claims else ""))
     return None
-
-
-def research_news(news, search=call_gemini_search):
-    """소식의 공식 사용법 메모. 개인이 바로 쓸 수 없거나 실패하면 (None, [])."""
-    try:
-        notes, sources = search(RESEARCH_PROMPT.format(source=f"{news['title']}\n{news.get('summary', '')}"))
-    except Exception as e:
-        print(f"[따라하기] 검색 근거 실패: {e}")
-        return None, []
-    first = notes.strip().splitlines()[0] if notes.strip() else ""
-    if not notes or "부적합" in first or len(notes) < 200:
-        print(f"[따라하기] 이 소식은 따라하기 글로 맞지 않음: {first[:60]}")
-        return None, []
-    return notes, sources
 
 
 def _li(items):
@@ -704,25 +657,23 @@ def main():
         save_json(STATE_FILE, state)
         _commit_push("봇: 네이버 글 시도 기록", "state/naver_posted.json")
 
-    # 1순위: 새로 나온 AI 기능(도구 소식) + 검색 근거
+    # 1순위: 공식 업데이트 페이지의 새 기능(개인이 오늘 써 볼 수 있는 것)
     news, notes, sources, keyword, draft, label = None, "", [], None, None, "새로 나온 기능"
+    update = None
     try:
-        import hotnews
-        news = hotnews.pick_hot_item(used_titles=state["used_titles"], interest=hotnews.search_interest(),
-                                     prefer_kind="tool")
-        if news and news.get("kind") != "tool":
-            print(f"[따라하기] 도구 소식이 아님(지원·정책) → 건너뜀: {news['title'][:40]}")
-            news = None
-    except Exception as e:
-        print(f"[따라하기] 소식 고르기 실패: {e}")
-        news = None
-    if news:
-        notes, sources = research_news(news)
-        if notes:
+        import ai_updates
+        last = next((v.get("service", "") for k, v in sorted(state["dates"].items(), reverse=True)), "")
+        update, judge = ai_updates.pick_update(state.get("used_updates", []), call_gemini_json, last_service=last)
+        if update:
+            news = {"title": f"[{update['service']}] {update['title']}", "summary": update["body"]}
+            notes = str(judge.get("notes", ""))
+            sources = [f"{update['service']} 공식 업데이트 안내({update['date']})"]
             draft = write_guide(news=news, notes=notes)
+    except Exception as e:
+        print(f"[따라하기] 새 기능 찾기 실패: {e}")
     # 2순위: 많이 찾는 검색어로 같은 형식
     if not draft:
-        news, sources, label = None, [], "많이 찾는 사용법"
+        news, update, sources, label = None, None, [], "많이 찾는 사용법"
         keyword = pick_keyword(state["used_keywords"])
         if not keyword:
             print("[네이버글] 쓸 만한 새 검색어가 없습니다. 오늘은 건너뜁니다.")
@@ -752,6 +703,7 @@ def main():
     post = {
         "id": post_id, "date": date, "kind": "guide", "series": "소담쌤 따라하기", "label": label,
         "keyword": keyword or "", "source_title": (news or {}).get("title", ""), "sources": sources,
+        "source_url": (update or {}).get("url", ""),
         "title": str(draft["title"]).strip(),
         "html": build_guide_html(draft, images, sources),
         "text": build_guide_text(draft, sources),
@@ -768,7 +720,10 @@ def main():
     if post_id != date:
         drop_index_date(date)
     update_index({"id": post_id, "date": date, "title": post["title"], "kind": "guide", "file": f"{post_id}.json"})
-    state["dates"][date] = {"id": post_id, "title": post["title"], "kind": "guide", "keyword": keyword or ""}
+    state["dates"][date] = {"id": post_id, "title": post["title"], "kind": "guide", "keyword": keyword or "",
+                            "service": (update or {}).get("service", "")}
+    if update:
+        state["used_updates"] = (state.get("used_updates", []) + [update["key"]])[-300:]
     if keyword:
         state["used_keywords"].append(keyword)
     state["used_titles"] = (state["used_titles"] + [post["title"], post["source_title"]])[-200:]
