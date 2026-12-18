@@ -381,6 +381,8 @@ def make_images(d, kind, post_id, now):
 # ── 「소담쌤 따라하기」 (2026-12-18~) ─────────────────────────
 
 GUIDE_STEPS = (3, 5)
+# 일본 가나·한자가 섞여 나오는 일이 있다(12/18 "트래ッカー"). 섞이면 다시 쓰게 한다
+FOREIGN_SCRIPT = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 
 
 GUIDE_RULES = """
@@ -480,6 +482,9 @@ def check_guide(d):
         problems.append("쓰는 상황 부족")
     if len(guide_text(d, with_prompt=True)) < 700:
         problems.append("본문이 너무 짧음")
+    odd = FOREIGN_SCRIPT.findall(guide_text(d, with_prompt=True))
+    if odd:
+        problems.append("한국어가 아닌 글자 섞임(" + "".join(odd[:6]) + ")")
     return problems
 
 

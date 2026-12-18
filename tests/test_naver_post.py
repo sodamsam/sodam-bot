@@ -171,3 +171,8 @@ def test_ai_updates_alternate_services():
     order = [i["service"] for i in ai_updates.order_candidates(c)][:4]
     assert order == ["클로드", "챗GPT", "제미나이", "클로드"]
     assert ai_updates.order_candidates(c, last_service="클로드")[0]["service"] == "챗GPT"
+
+
+def test_guide_rejects_mixed_foreign_script():
+    d = naver_post.clean_guide(guide_draft(what_new=guide_draft()["what_new"] + " 예산이나 트래ッカー를 만듭니다."))
+    assert any("한국어가 아닌 글자" in p for p in naver_post.check_guide(d))
