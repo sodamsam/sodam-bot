@@ -189,6 +189,44 @@ def call_gemini_json(prompt):
         raise RuntimeError(f"Gemini 응답 형식 오류: {e}")
 
 
+def _json_from_text(text):
+    """모델 답에서 첫 JSON 객체만 꺼낸다(앞뒤 설명·```json 표시가 붙어 와도)."""
+    start = text.find("{")
+    if start < 0:
+        raise RuntimeError("JSON이 없는 응답")
+    obj, _ = json.JSONDecoder().raw_decode(text[start:])
+    return obj
+
+
+def call_claude_json(prompt, effort="medium"):
+    import anthropic
+    client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    r = client.messages.create(
+        model=config.CLAUDE_MODEL_NAVER,
+        max_tokens=16000,
+        output_config={"effort": effort},
+        messages=[{"role": "user", "content": prompt + "\n\nJSON 객체 하나만 답하세요. 다른 말은 쓰지 마세요."}],
+    )
+    if r.stop_reason == "refusal":
+        raise RuntimeError("Claude가 답을 거절함")
+    text = "".join(b.text for b in r.content if b.type == "text")
+    return _json_from_text(text)
+
+
+def call_llm_json(prompt, effort="medium"):
+    """Claude 키가 있으면 Claude Haiku, 안 되면 Gemini."""
+    if config.ANTHROPIC_API_KEY:
+        try:
+            return call_claude_json(prompt, effort)
+        except Exception as e:
+            print(f"[네이버글] Claude 실패 → Gemini로: {type(e).__name__}: {str(e)[:200]}")
+    return call_gemini_json(prompt)
+
+
+def call_llm_judge(prompt):
+    return call_llm_json(prompt, effort="low")   # 기능 판단은 짧게
+
+
 def draft_text(d):
     """검사·글자 수 계산용으로 글 전체를 한 줄로 잇는다."""
     out = [str(d.get("title", "")), str(d.get("intro", ""))]
@@ -251,7 +289,7 @@ def find_claims(text, source_text=""):
     return found
 
 
-def write_post(kind, keyword=None, news=None, llm=call_gemini_json):
+def write_post(kind, keyword=None, news=None, llm=call_llm_json):
     """글 초안(dict)을 만든다. 두 번 안에 통과하지 못하면 None."""
     if kind == "howto":
         base, source = HOWTO_PROMPT.format(keyword=keyword), ""
@@ -488,7 +526,7 @@ def check_guide(d):
     return problems
 
 
-def write_guide(news=None, notes="", keyword=None, llm=call_gemini_json):
+def write_guide(news=None, notes="", keyword=None, llm=call_llm_json):
     """따라하기 초안(dict). 두 번 안에 통과하지 못하면 None."""
     fmt = {"min_steps": GUIDE_STEPS[0], "max_steps": GUIDE_STEPS[1]}
     if news:
@@ -668,7 +706,7 @@ def main():
     try:
         import ai_updates
         last = next((v.get("service", "") for k, v in sorted(state["dates"].items(), reverse=True)), "")
-        update, judge = ai_updates.pick_update(state.get("used_updates", []), call_gemini_json, last_service=last)
+        update, judge = ai_updates.pick_update(state.get("used_updates", []), call_llm_judge, last_service=last)
         if update:
             news = {"title": f"[{update['service']}] {update['title']}", "summary": update["body"]}
             notes = str(judge.get("notes", ""))

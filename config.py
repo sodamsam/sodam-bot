@@ -43,6 +43,10 @@ NOTION_KEYWORD_PROP = os.environ.get("NOTION_KEYWORD_PROP", "키워드")
 # ── 자동 글 발행 (Gemini 무료 API) ───────────────────────────
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+# 네이버 따라하기 글: ANTHROPIC_API_KEY Secret이 있으면 Claude Haiku 5.5를 먼저 쓰고,
+# 실패하면 Gemini로 넘어간다(2026-12-18). 글 1편 약 $0.01.
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+CLAUDE_MODEL_NAVER = os.environ.get("CLAUDE_MODEL_NAVER", "claude-haiku-5-5")
 
 # ── 스팸 패턴 회피 (댓글 봇) ─────────────────────────────────
 # 한 회차(10분)에 답장할 최대 개수 — 몰아서 발사 방지
