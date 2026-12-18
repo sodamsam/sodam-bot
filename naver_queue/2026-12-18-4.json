@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-18-4",
+  "date": "2026-12-18",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "새로 나온 기능 · 제미나이 에이전트 및 라이브",
+  "keyword": "",
+  "source_title": "[제미나이] Meet the new Gemini agent: personal, proactive, and powerful, now in one continuous conversation",
+  "sources": [
+    "제미나이 공식 업데이트 안내(2026-12-14)"
+  ],
+  "source_url": "https://gemini.google/release-notes/",
+  "title": "제미나이 에이전트로 여러 일 한 번에 맡기기",
+  "html": "<p>타이핑이나 대화로 여러 작업을 한 번에 맡기고 진행 상황을 실시간으로 확인할 수 있는 새로운 제미나이 에이전트 기능이 도입되었습니다. 18세 이상 개인 구글 계정을 가진 사용자가 한국어 환경에서 쓸 수 있습니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 할 일이 여러 개라 헷갈릴 때<br>· 손으로 치기 번거롭고 말로 하고 싶을 때<br>· 진행 상황을 화면으로 바로 보고 싶을 때</p>\n<h3>준비물</h3>\n<p>· 스마트폰이나 컴퓨터<br>· 구글 계정</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 제미나이 앱 켜기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 스마트폰이나 컴퓨터에서 제미나이 앱을 엽니다</p>\n<p>저도 마흔 넘어 처음 쓸 때 화면이 낯설었지만 천천히 열어보면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 첫 화면이 뜹니다</p>\n<h3>2단계. 에이전트 누르기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 앱 왼쪽 메뉴에서 Agent를 누릅니다</p>\n<p>글자나 말로 여러 가지를 한꺼번에 시킬 수 있는 화면입니다.</p>\n<p>✔ 이렇게 되면 성공: 대화창이 바뀝니다</p>\n<h3>3단계. 할 일 말하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 아래 입력칸에 부탁할 일을 적거나 말합니다</p>\n<p>중간에 마음이 바뀌면 말을 끊고 다시 말해도 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 제미나이가 일을 시작합니다</p>\n<h3>4단계. 진행 상황 보기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_4step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면에서 움직이는 상태를 봅니다</p>\n<p>제미나이가 일하는 동안 잠시 숨을 고르시면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 실시간으로 일 처리 과정이 보입니다</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>여러 가지 할 일을 한 번에 깔끔하게 정리하고 싶을 때 이 글을 띄워 놓고 따라 해 보세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_8prompt.jpg\" alt=\"\"></p>\n<blockquote>이번 주에 처리할 일 세 가지를 부탁하려고 합니다.<br>첫째, [첫 번째 일]<br>둘째, [두 번째 일]<br>셋째, [세 번째 일]<br>이 내용을 바탕으로 제가 해야 할 순서를 정리해 주세요.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>1. [첫 번째 일]을 오전 중에 처리하기<br>2. [두 번째 일] 관련 내용 확인하기<br>3. [세 번째 일] 준비물 챙기기</p>\n<h3>막히면 이렇게</h3>\n<p>Q. Agent가 안 보여요<br>A. 앱 왼쪽 메뉴를 다시 열어보세요. 업데이트가 안 되었다면 앱을 최신 버전으로 바꿉니다.</p>\n<p>Q. 말귀를 못 알아들어요<br>A. 복잡한 말은 나누어서 한 문장씩 다시 적어보세요.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_9summary.jpg\" alt=\"\"></p>\n<p>오늘 컴퓨터를 켜고 제미나이 앱에서 왼쪽 메뉴를 눌러보세요.</p>\n<p>참고한 곳: 제미나이 공식 업데이트 안내(2026-12-14)</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "타이핑이나 대화로 여러 작업을 한 번에 맡기고 진행 상황을 실시간으로 확인할 수 있는 새로운 제미나이 에이전트 기능이 도입되었습니다. 18세 이상 개인 구글 계정을 가진 사용자가 한국어 환경에서 쓸 수 있습니다.\n\n■ 이럴 때 쓰세요\n· 할 일이 여러 개라 헷갈릴 때\n· 손으로 치기 번거롭고 말로 하고 싶을 때\n· 진행 상황을 화면으로 바로 보고 싶을 때\n\n■ 준비물\n· 스마트폰이나 컴퓨터\n· 구글 계정\n\n■ 1단계. 제미나이 앱 켜기\n화면 어디서: 스마트폰이나 컴퓨터에서 제미나이 앱을 엽니다\n저도 마흔 넘어 처음 쓸 때 화면이 낯설었지만 천천히 열어보면 됩니다.\n✔ 이렇게 되면 성공: 첫 화면이 뜹니다\n\n■ 2단계. 에이전트 누르기\n화면 어디서: 앱 왼쪽 메뉴에서 Agent를 누릅니다\n글자나 말로 여러 가지를 한꺼번에 시킬 수 있는 화면입니다.\n✔ 이렇게 되면 성공: 대화창이 바뀝니다\n\n■ 3단계. 할 일 말하기\n화면 어디서: 아래 입력칸에 부탁할 일을 적거나 말합니다\n중간에 마음이 바뀌면 말을 끊고 다시 말해도 됩니다.\n✔ 이렇게 되면 성공: 제미나이가 일을 시작합니다\n\n■ 4단계. 진행 상황 보기\n화면 어디서: 화면에서 움직이는 상태를 봅니다\n제미나이가 일하는 동안 잠시 숨을 고르시면 됩니다.\n✔ 이렇게 되면 성공: 실시간으로 일 처리 과정이 보입니다\n\n■ 그대로 복사해서 쓰는 지시문\n이번 주에 처리할 일 세 가지를 부탁하려고 합니다.\n첫째, [첫 번째 일]\n둘째, [두 번째 일]\n셋째, [세 번째 일]\n이 내용을 바탕으로 제가 해야 할 순서를 정리해 주세요.\n\n■ 이렇게 나와요\n1. [첫 번째 일]을 오전 중에 처리하기\n2. [두 번째 일] 관련 내용 확인하기\n3. [세 번째 일] 준비물 챙기기\n\nQ. Agent가 안 보여요\nA. 앱 왼쪽 메뉴를 다시 열어보세요. 업데이트가 안 되었다면 앱을 최신 버전으로 바꿉니다.\nQ. 말귀를 못 알아들어요\nA. 복잡한 말은 나누어서 한 문장씩 다시 적어보세요.\n\n오늘 컴퓨터를 켜고 제미나이 앱에서 왼쪽 메뉴를 눌러보세요.\n\n참고한 곳: 제미나이 공식 업데이트 안내(2026-12-14)\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "제미나이",
+    "에이전트",
+    "AI활용",
+    "일정관리",
+    "비서",
+    "중장년공부"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_4step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-18-4_9summary.jpg"
+  ],
+  "created": "2026-12-18T13:27:22+09:00"
+}
