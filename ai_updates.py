@@ -102,14 +102,27 @@ JSON 하나로만 답하라.
 {body}"""
 
 
-def pick_update(used_keys, llm, items=None, max_checks=5, last_service=""):
+def order_candidates(cands, last_service=""):
+    """회사별 최신 순으로 줄 세운 뒤 번갈아 꺼낸다(한 회사 업데이트가 몰린 날에도 고루 보게).
+    어제 다룬 회사는 맨 뒤에서 시작한다."""
+    by = {}
+    for i in sorted(cands, key=lambda i: i["date"], reverse=True):
+        by.setdefault(i["service"], []).append(i)
+    services = sorted(by, key=lambda sv: (sv == last_service, -int(by[sv][0]["date"].replace("-", ""))))
+    out = []
+    while any(by.values()):
+        for sv in services:
+            if by[sv]:
+                out.append(by[sv].pop(0))
+    return out
+
+
+def pick_update(used_keys, llm, items=None, max_checks=9, last_service=""):
     """아직 안 다룬 업데이트 중 개인이 바로 써 볼 수 있는 것 1건. (item, judge) 또는 (None, None)."""
     items = items if items is not None else fetch_updates()
     used = set(used_keys)
     cands = [i for i in items if i["key"] not in used and not SKIP_RE.search(i["title"])]
-    # 최신 순, 같은 날이면 어제와 다른 회사 먼저
-    cands.sort(key=lambda i: (i["date"], i["service"] != last_service), reverse=True)
-    for it in cands[:max_checks]:
+    for it in order_candidates(cands, last_service)[:max_checks]:
         try:
             j = llm(JUDGE_PROMPT.format(**it))
         except Exception as e:

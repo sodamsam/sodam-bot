@@ -162,3 +162,12 @@ def test_guide_images_are_wide(tmp_path):
     made = naver_cards.make_all(d, str(tmp_path), "t")
     assert [r for r, _ in made] == ["cover", "step1", "step2", "step3", "prompt", "summary"]
     assert all(Image.open(p).size == (1280, 720) for _, p in made)
+
+
+def test_ai_updates_alternate_services():
+    import ai_updates
+    mk = lambda sv, d, n: {"key": f"{sv}{n}", "service": sv, "date": d, "title": f"{sv}{n}", "body": "b"}
+    c = [mk("클로드", "2026-12-17", i) for i in range(5)] + [mk("챗GPT", "2026-12-15", 1), mk("제미나이", "2026-12-14", 1)]
+    order = [i["service"] for i in ai_updates.order_candidates(c)][:4]
+    assert order == ["클로드", "챗GPT", "제미나이", "클로드"]
+    assert ai_updates.order_candidates(c, last_service="클로드")[0]["service"] == "챗GPT"
