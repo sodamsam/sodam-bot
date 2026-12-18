@@ -1,18 +1,20 @@
 # -*- coding: utf-8 -*-
-"""네이버 블로그 글 자동 준비 (하루 1편).
+"""네이버 블로그 글 자동 준비 (하루 1편) — 연재 「소담쌤 따라하기」.
 
 GitHub Actions에서 돌아 '오늘 올릴 블로그 글 + 이미지'를 만들어 naver_queue/ 에 쌓아 둔다.
 실제 발행은 내 PC 크롬의 '소담 허브 네이버 도우미' 확장프로그램이 이 파일을 읽어서 한다
 (네이버는 글쓰기 API가 없어 로그인된 내 브라우저에서만 올릴 수 있다).
 
-소재를 고르는 기준
-  - 짝수 날: 네이버 자동완성에 실제로 뜨는 검색어(예: "챗GPT 사용법 엑셀") → 따라 하는 방법 글 + 복붙 프롬프트 카드 4장
-  - 홀수 날: 한국 뉴스에서 지금 많이 다루는 AI 소식(hotnews) → 쉬운 풀이 글 + 요점 카드 1장
-            (기준을 넘는 소식이 없으면 그날도 검색어 글)
+2026-12-18부터(기획: docs/09_네이버_따라하기_기획.md)
+  1순위: 한국 뉴스에서 고른 '새로 나온 AI 기능' → Gemini 검색 근거로 공식 사용법 메모 → 보면서 따라 하는 단계 글
+  2순위: 소식·근거가 없으면 네이버 자동완성 검색어로 같은 형식의 따라 하기 글
+  그림: naver_cards.py (가로 1280×720 흰 바탕 — 인스타 카드와 다르게)
+  예전 함수(write_post·build_html 등)는 지우지 않고 남겨 둔다(테스트·되돌리기용).
 
 품질 원칙(fail-closed): 근거 없는 숫자·기관명·마감 문구가 남으면 한 번 다시 쓰게 하고, 그래도 남으면 그날은 만들지 않는다.
 
 DRY_RUN=yes 면 previews/ 에만 저장하고 아무것도 올리지 않는다.
+FORCE=yes 면 오늘 글이 이미 있어도 '날짜-2' 이름으로 새로 만들고, 그날 예전 글은 목록에서 뺀다.
 """
 import datetime
 import html
@@ -375,6 +377,268 @@ def make_images(d, kind, post_id, now):
     return jpgs
 
 
+
+# ── 「소담쌤 따라하기」 (2026-12-18~) ─────────────────────────
+
+GUIDE_STEPS = (3, 5)
+
+
+def call_gemini_search(prompt):
+    """Gemini + 구글 검색 근거. (메모 글, 참고한 사이트 이름 목록)을 돌려준다."""
+    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+           f"{config.GEMINI_MODEL}:generateContent")
+    body = {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 3000}}
+    r = requests.post(url, json=body, headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=150)
+    if not r.ok:
+        raise RuntimeError(f"Gemini 검색 호출 실패: {r.status_code} {r.text[:200]}")
+    cand = (r.json().get("candidates") or [{}])[0]
+    text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts") or [])
+    sources = []
+    for ch in (cand.get("groundingMetadata") or {}).get("groundingChunks") or []:
+        t = str((ch.get("web") or {}).get("title", "")).strip()
+        if t and t not in sources:
+            sources.append(t)
+    return text.strip(), sources[:4]
+
+
+RESEARCH_PROMPT = """아래 [소식]에 나온 AI 새 기능을 공식 발표·공식 도움말 기준으로 찾아보고, 일반 사용자가 따라 할 수 있게 메모해라.
+
+메모 항목(한국어, 확인한 것만, 모르면 '확인 안 됨'):
+1. 기능 이름과 어느 서비스인지
+2. 무엇이 새로 됐는지
+3. 누가 쓸 수 있는지(무료/유료, 한국 사용 가능 여부) — 공식 자료에 적힌 그대로
+4. 켜고 쓰는 방법을 순서대로(화면 메뉴·버튼 이름은 공식 자료에 적힌 그대로, PC 웹 기준)
+5. 주의할 점
+
+일반 개인이 한국에서 오늘 바로 써 볼 수 없는 기능(기업 전용, 개발자 API, 출시 예정, 해외 한정)이면 첫 줄에 '부적합'이라고만 써라.
+
+[소식]
+{source}"""
+
+GUIDE_RULES = """
+연재 「소담쌤 따라하기」 블로그 글을 써라. 독자는 화면 옆에 이 글을 띄워 놓고 한 단계씩 보면서 그대로 따라 한다.
+
+규칙
+- title: 사람들이 검색할 도구·기능 이름을 넣고 40자 이내. 나이·'교시' 같은 말은 넣지 않는다.
+- tool: 도구 이름만(예: 챗GPT, 클로드, 제미나이) 10자 이내.
+- what_new: 무엇을 할 수 있게 되는지 2~3문장.
+- when_to_use: 이럴 때 쓰는 상황 3개(각 25자 이내).
+- ready: 준비물 1~3개(각 25자 이내).
+- steps: {min_steps}~{max_steps}단계. 각 단계는
+    do(무엇을 하나, 20자 이내, '~하기'로 끝냄),
+    where(화면 어디서 무엇을 누르는지, 40자 이내),
+    check(이렇게 되면 성공, 35자 이내),
+    detail(본문 설명 1~2문장).
+  건너뛰는 단계 없이, 처음 화면을 여는 것부터 결과를 확인하는 것까지.
+- prompt: 독자가 그대로 복사해 쓸 지시문 1개(4~7줄, 바꿀 곳은 [대괄호]).
+- prompt_situation: 이 지시문을 언제 쓰는지 한 문장.
+- example: 지시문을 넣었을 때 나오는 결과의 짧은 예시(5줄 이내).
+- trouble: 자주 막히는 곳 2개. 각 항목 q(15자 이내 질문), a(1~2문장 해결법).
+- closing: 오늘 해볼 일 한 가지로 마무리하는 2문장. 질문으로 끝내지 않는다.
+- tags: 해시태그용 낱말 6~8개(# 없이).
+
+절대 금지: 근거에 없는 가격·요금·통계 수치·날짜·기간·기관 이름. 근거에 없는 메뉴 이름은 지어내지 말고 "화면 아래 입력칸", "오른쪽 위 버튼"처럼 위치로 설명한다.
+
+JSON 하나로만 답하라. 키: title, tool, what_new, when_to_use, ready, steps, prompt, prompt_situation, example, trouble, closing, tags"""
+
+GUIDE_NEWS_PROMPT = PERSONA + GUIDE_RULES + """
+
+아래 [근거 메모]에 적힌 사실과 사용 방법만 쓴다. 이용 조건이 메모에 '확인 안 됨'이면 "자세한 이용 조건은 공식 안내를 확인해 주세요"라고 쓴다.
+
+[소식]
+{news}
+
+[근거 메모]
+{notes}"""
+
+GUIDE_KEYWORD_PROMPT = PERSONA + GUIDE_RULES + """
+
+네이버에서 사람들이 실제로 검색하는 말 「{keyword}」로 들어온 사람을 위한 글이다. 제목에 이 말의 핵심 낱말을 그대로 넣는다."""
+
+
+def guide_text(d, with_prompt=False):
+    """검사용으로 글 전체를 잇는다. 복붙 지시문·예시는 사실 주장이 아니므로 기본은 뺀다."""
+    out = [str(d.get(k, "")) for k in ("title", "tool", "what_new", "prompt_situation", "closing")]
+    out += [str(x) for x in (d.get("when_to_use") or []) + (d.get("ready") or [])]
+    for st in d.get("steps") or []:
+        out += [str(st.get(k, "")) for k in ("do", "where", "check", "detail")]
+    for t in d.get("trouble") or []:
+        out += [str(t.get("q", "")), str(t.get("a", ""))]
+    if with_prompt:
+        out += [str(d.get("prompt", "")), str(d.get("example", ""))]
+    return "\n".join(out)
+
+
+def guide_reading_text(d):
+    out = [str(d.get("what_new", "")), str(d.get("closing", ""))]
+    out += [str(st.get("detail", "")) for st in d.get("steps") or []]
+    out += [str(t.get("a", "")) for t in d.get("trouble") or []]
+    return "\n".join(out)
+
+
+def clean_guide(d):
+    """AI 티 지우기(기계적 손질). 복붙 지시문·예시는 그대로 둔다."""
+    for k in ("title", "what_new", "prompt_situation", "closing"):
+        if isinstance(d.get(k), str):
+            d[k] = humanize.clean(d[k]).strip()
+    for k in ("when_to_use", "ready"):
+        d[k] = [humanize.clean(str(x)).strip() for x in d.get(k) or [] if str(x).strip()]
+    steps = []
+    for st in d.get("steps") or []:
+        if isinstance(st, dict):
+            steps.append({k: humanize.clean(str(st.get(k, ""))).strip() for k in ("do", "where", "check", "detail")})
+    d["steps"] = steps
+    d["trouble"] = [{"q": humanize.clean(str(t.get("q", ""))).strip(), "a": humanize.clean(str(t.get("a", ""))).strip()}
+                    for t in d.get("trouble") or [] if isinstance(t, dict)]
+    d["tool"] = str(d.get("tool", "")).strip()[:12]
+    return d
+
+
+def check_guide(d):
+    problems = []
+    if not 8 <= len(str(d.get("title", "")).strip()) <= 48:
+        problems.append("제목 길이")
+    steps = d.get("steps") or []
+    if not GUIDE_STEPS[0] <= len(steps) <= GUIDE_STEPS[1]:
+        problems.append(f"단계 수({len(steps)})")
+    for i, st in enumerate(steps, 1):
+        if not all(st.get(k) for k in ("do", "where", "check")):
+            problems.append(f"{i}단계 칸 비어 있음")
+        elif len(st["do"]) > 26 or len(st["where"]) > 52 or len(st["check"]) > 46:
+            problems.append(f"{i}단계 그림 글자가 김")
+    if len(str(d.get("prompt", "")).strip()) < 30:
+        problems.append("복붙 지시문 없음")
+    if len(d.get("when_to_use") or []) < 2:
+        problems.append("쓰는 상황 부족")
+    if len(guide_text(d, with_prompt=True)) < 700:
+        problems.append("본문이 너무 짧음")
+    return problems
+
+
+def write_guide(news=None, notes="", keyword=None, llm=call_gemini_json):
+    """따라하기 초안(dict). 두 번 안에 통과하지 못하면 None."""
+    fmt = {"min_steps": GUIDE_STEPS[0], "max_steps": GUIDE_STEPS[1]}
+    if news:
+        source = f"{news['title']}\n{news.get('summary', '')}"
+        base = GUIDE_NEWS_PROMPT.replace("{news}", source).replace("{notes}", notes)
+        evidence = source + "\n" + notes
+    else:
+        base, evidence = GUIDE_KEYWORD_PROMPT.replace("{keyword}", keyword), ""
+    base = base.replace("{min_steps}", str(fmt["min_steps"])).replace("{max_steps}", str(fmt["max_steps"]))
+    extra = ""
+    for attempt in (1, 2):
+        try:
+            d = llm(base + extra)
+        except Exception as e:
+            print(f"[따라하기] {attempt}차 작성 실패: {e}")
+            continue
+        if not isinstance(d, dict):
+            continue
+        d = clean_guide(d)
+        problems = check_guide(d)
+        claims = find_claims(guide_text(d), evidence)
+        tells = humanize.find_tells(guide_reading_text(d))
+        if len(tells) >= 3:
+            problems.append("AI 티가 많음(" + ", ".join(tells) + ")")
+        if not problems and not claims:
+            return d
+        print(f"[따라하기] {attempt}차 초안 반려 — 형식: {problems} / 근거 없는 표현: {claims[:8]}")
+        extra = ("\n\n[다시 쓰기] 앞선 초안에 문제가 있었다. "
+                 + (f"형식 문제: {', '.join(problems)}. " if problems else "")
+                 + (f"다음 표현은 근거가 없으니 빼라: {', '.join(claims[:12])}." if claims else ""))
+    return None
+
+
+def research_news(news, search=call_gemini_search):
+    """소식의 공식 사용법 메모. 개인이 바로 쓸 수 없거나 실패하면 (None, [])."""
+    try:
+        notes, sources = search(RESEARCH_PROMPT.format(source=f"{news['title']}\n{news.get('summary', '')}"))
+    except Exception as e:
+        print(f"[따라하기] 검색 근거 실패: {e}")
+        return None, []
+    first = notes.strip().splitlines()[0] if notes.strip() else ""
+    if not notes or "부적합" in first or len(notes) < 200:
+        print(f"[따라하기] 이 소식은 따라하기 글로 맞지 않음: {first[:60]}")
+        return None, []
+    return notes, sources
+
+
+def _li(items):
+    return "<p>" + "<br>".join("· " + html.escape(str(x)) for x in items) + "</p>" if items else ""
+
+
+def build_guide_html(d, images, sources=()):
+    """images: {'cover': url, 'step1': url, ..., 'prompt': url, 'summary': url}"""
+    im = lambda k: _img(images.get(k, ""))
+    parts = [_p(d["what_new"]), im("cover")]
+    if d.get("when_to_use"):
+        parts += ["<h3>이럴 때 쓰세요</h3>", _li(d["when_to_use"])]
+    if d.get("ready"):
+        parts += ["<h3>준비물</h3>", _li(d["ready"])]
+    parts.append("<h3>보면서 따라 하기</h3>")
+    for i, st in enumerate(d["steps"], 1):
+        parts.append(f"<h3>{i}단계. {html.escape(st['do'])}</h3>")
+        parts.append(im(f"step{i}"))
+        parts.append(_p(f"화면 어디서: {st['where']}"))
+        if st.get("detail"):
+            parts.append(_p(st["detail"]))
+        parts.append(_p(f"✔ 이렇게 되면 성공: {st['check']}"))
+    parts.append("<h3>그대로 복사해서 쓰는 지시문</h3>")
+    if d.get("prompt_situation"):
+        parts.append(_p(d["prompt_situation"]))
+    parts.append(im("prompt"))
+    parts.append("<blockquote>" + html.escape(str(d["prompt"]).strip()).replace("\n", "<br>") + "</blockquote>")
+    if d.get("example"):
+        parts += ["<h3>이렇게 나와요</h3>", _p(d["example"])]
+    if d.get("trouble"):
+        parts.append("<h3>막히면 이렇게</h3>")
+        parts += [_p(f"Q. {t['q']}\nA. {t['a']}") for t in d["trouble"] if t.get("q")]
+    parts += ["<h3>한눈에 정리</h3>", im("summary"), _p(d.get("closing", ""))]
+    if sources:
+        parts.append(_p("참고한 곳: " + ", ".join(sources)))
+    parts.append(_p(FOOTER))
+    cta = load_cta()
+    if cta.get("text"):
+        parts.append(_p(cta["text"] + ("\n" + cta["url"] if cta.get("url") else "")))
+    return "\n".join(x for x in parts if x and x != "<p></p>")
+
+
+def build_guide_text(d, sources=()):
+    lines = [d["what_new"], ""]
+    if d.get("when_to_use"):
+        lines += ["■ 이럴 때 쓰세요"] + [f"· {x}" for x in d["when_to_use"]] + [""]
+    if d.get("ready"):
+        lines += ["■ 준비물"] + [f"· {x}" for x in d["ready"]] + [""]
+    for i, st in enumerate(d["steps"], 1):
+        lines += [f"■ {i}단계. {st['do']}", f"화면 어디서: {st['where']}"]
+        lines += ([st["detail"]] if st.get("detail") else []) + [f"✔ 이렇게 되면 성공: {st['check']}", ""]
+    lines += ["■ 그대로 복사해서 쓰는 지시문", str(d["prompt"]).strip(), ""]
+    if d.get("example"):
+        lines += ["■ 이렇게 나와요", str(d["example"]).strip(), ""]
+    for t in d.get("trouble") or []:
+        lines += [f"Q. {t['q']}", f"A. {t['a']}"]
+    lines += ["", d.get("closing", "")]
+    if sources:
+        lines += ["", "참고한 곳: " + ", ".join(sources)]
+    lines += ["", FOOTER]
+    cta = load_cta()
+    if cta.get("text"):
+        lines += ["", cta["text"]] + ([cta["url"]] if cta.get("url") else [])
+    return "\n".join(lines)
+
+
+def make_guide_images(d, post_id, label):
+    """따라하기 그림을 만들어 (용도, JPEG 경로) 목록을 돌려준다."""
+    import card_news
+    import naver_cards
+    out_dir = os.path.join(REPO, "previews" if dry_run() else "cards")
+    out = []
+    for role, png in naver_cards.make_all({**d, "label": label}, out_dir, f"naver_{post_id}"):
+        out.append((role, card_news.save_jpeg_copy(png, quality=90)))
+        os.remove(png)
+    return out
+
 # ── 저장 ─────────────────────────────────────────────────────
 
 def _git(*args, check=True):
@@ -405,11 +669,26 @@ def update_index(entry):
     save_json(path, {"items": items})
 
 
+def force():
+    return os.environ.get("FORCE", "").strip().lower() in ("1", "y", "yes", "true")
+
+
+def drop_index_date(date):
+    """같은 날 예전 글을 목록에서 뺀다(FORCE로 다시 만들 때)."""
+    path = os.path.join(QUEUE_DIR, "index.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            items = json.load(f).get("items", [])
+    except (OSError, ValueError):
+        return
+    save_json(path, {"items": [i for i in items if i["date"] != date]})
+
+
 def main():
     now = datetime.datetime.now(KST)
     date = now.date().isoformat()
     state = load_state()
-    if date in state["dates"] and not dry_run():
+    if date in state["dates"] and not dry_run() and not force():
         print(f"[네이버글] 오늘({date}) 글은 이미 준비되어 있습니다.")
         return 0
     if not config.GEMINI_API_KEY:
@@ -417,7 +696,7 @@ def main():
         return 1
     # 글이 안 만들어지는 날 20분마다 계속 다시 시도하지 않도록 하루 3번까지만 해본다
     tried = state.setdefault("tried", {})
-    if tried.get(date, 0) >= 3 and not dry_run():
+    if tried.get(date, 0) >= 3 and not dry_run() and not force():
         print(f"[네이버글] 오늘은 이미 {tried[date]}번 시도했습니다. 내일 다시 합니다.")
         return 0
     if not dry_run():
@@ -425,42 +704,57 @@ def main():
         save_json(STATE_FILE, state)
         _commit_push("봇: 네이버 글 시도 기록", "state/naver_posted.json")
 
-    kind, keyword, news, draft = "howto", None, None, None
-    if now.day % 2 == 1:
-        try:
-            import hotnews
-            news = hotnews.pick_hot_item(used_titles=state["used_titles"], interest=hotnews.search_interest())
-        except Exception as e:
-            print(f"[네이버글] 소식 고르기 실패 → 검색어 글로 진행: {e}")
-        if news:
-            draft = write_post("news", news=news)
-            kind = "news" if draft else "howto"
+    # 1순위: 새로 나온 AI 기능(도구 소식) + 검색 근거
+    news, notes, sources, keyword, draft, label = None, "", [], None, None, "새로 나온 기능"
+    try:
+        import hotnews
+        news = hotnews.pick_hot_item(used_titles=state["used_titles"], interest=hotnews.search_interest(),
+                                     prefer_kind="tool")
+        if news and news.get("kind") != "tool":
+            print(f"[따라하기] 도구 소식이 아님(지원·정책) → 건너뜀: {news['title'][:40]}")
+            news = None
+    except Exception as e:
+        print(f"[따라하기] 소식 고르기 실패: {e}")
+        news = None
+    if news:
+        notes, sources = research_news(news)
+        if notes:
+            draft = write_guide(news=news, notes=notes)
+    # 2순위: 많이 찾는 검색어로 같은 형식
     if not draft:
+        news, sources, label = None, [], "많이 찾는 사용법"
         keyword = pick_keyword(state["used_keywords"])
         if not keyword:
             print("[네이버글] 쓸 만한 새 검색어가 없습니다. 오늘은 건너뜁니다.")
             return 0
         print(f"[네이버글] 검색어 선정: {keyword}")
-        draft = write_post("howto", keyword=keyword)
+        draft = write_guide(keyword=keyword)
     if not draft:
         print("[네이버글] 기준을 통과한 글이 없어 오늘은 만들지 않습니다.")
         return 0
 
     post_id = date
-    files = make_images(draft, kind, post_id, now)
+    if date in state["dates"] and force():
+        n = 2
+        while os.path.exists(os.path.join(QUEUE_DIR, f"{date}-{n}.json")):
+            n += 1
+        post_id = f"{date}-{n}"
+    roles_files = make_guide_images(draft, post_id, label)
+    files = [f for _, f in roles_files]
     if dry_run():
         urls = [os.path.relpath(f, REPO).replace(os.sep, "/") for f in files]
     else:
         import auto_post
         urls = auto_post._publish_card_files(files)
+    images = {role: u for (role, _), u in zip(roles_files, urls)}
 
     tags = [re.sub(r"[#\s]", "", str(t)) for t in (draft.get("tags") or [])][:8]
     post = {
-        "id": post_id, "date": date, "kind": kind, "keyword": keyword or "",
-        "source_title": (news or {}).get("title", ""),
+        "id": post_id, "date": date, "kind": "guide", "series": "소담쌤 따라하기", "label": label,
+        "keyword": keyword or "", "source_title": (news or {}).get("title", ""), "sources": sources,
         "title": str(draft["title"]).strip(),
-        "html": build_html(draft, kind, urls),
-        "text": build_text(draft, kind),
+        "html": build_guide_html(draft, images, sources),
+        "text": build_guide_text(draft, sources),
         "tags": [t for t in tags if t],
         "images": urls,
         "created": now.isoformat(timespec="seconds"),
@@ -471,15 +765,17 @@ def main():
         return 0
 
     save_json(os.path.join(QUEUE_DIR, f"{post_id}.json"), post)
-    update_index({"id": post_id, "date": date, "title": post["title"], "kind": kind, "file": f"{post_id}.json"})
-    state["dates"][date] = {"id": post_id, "title": post["title"], "kind": kind, "keyword": keyword or ""}
+    if post_id != date:
+        drop_index_date(date)
+    update_index({"id": post_id, "date": date, "title": post["title"], "kind": "guide", "file": f"{post_id}.json"})
+    state["dates"][date] = {"id": post_id, "title": post["title"], "kind": "guide", "keyword": keyword or ""}
     if keyword:
         state["used_keywords"].append(keyword)
     state["used_titles"] = (state["used_titles"] + [post["title"], post["source_title"]])[-200:]
     state["used_titles"] = [t for t in state["used_titles"] if t]
     save_json(STATE_FILE, state)
-    _commit_push("봇: 네이버 블로그 글 준비", "naver_queue", "state/naver_posted.json")
-    print(f"[네이버글] 준비 완료: 「{post['title']}」 ({kind}, 이미지 {len(urls)}장)")
+    _commit_push("봇: 네이버 블로그 글 준비(따라하기)", "naver_queue", "state/naver_posted.json")
+    print(f"[네이버글] 준비 완료: 「{post['title']}」 ({label}, 그림 {len(urls)}장)")
     return 0
 
 

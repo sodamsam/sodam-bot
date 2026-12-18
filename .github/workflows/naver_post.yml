@@ -13,6 +13,13 @@ on:
         options:
           - ""
           - "yes"
+      force:
+        description: "yes로 두면 오늘 글이 이미 있어도 새로 만들기(날짜-2 이름, 그날 예전 글은 목록에서 뺌)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - "yes"
 
 permissions:
   contents: write
@@ -41,6 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
         run: python naver_post.py
 
       - name: 미리보기 저장

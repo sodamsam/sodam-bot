@@ -78,3 +78,74 @@ def test_cta_is_added_when_saved(monkeypatch):
     assert naver_post.build_text(d, "howto").endswith("강의 문의는 여기로\nhttps://example.com")
     monkeypatch.setattr(naver_post, "load_cta", lambda: {})
     assert "강의 문의" not in naver_post.build_html(d, "howto", [])
+
+
+# ── 「소담쌤 따라하기」(2026-12-18) ─────────────────────────
+
+def guide_draft(**over):
+    d = {
+        "title": "제미나이 캔버스로 발표 자료 초안 만들기",
+        "tool": "제미나이",
+        "what_new": "제미나이에 캔버스가 생겨서 글과 자료를 옆 칸에서 바로 고칠 수 있게 됐습니다. 오늘은 발표 자료 뼈대를 함께 만들어 봅니다.",
+        "when_to_use": ["회의 전 발표 뼈대가 필요할 때", "긴 글을 나눠 고치고 싶을 때"],
+        "ready": ["구글 계정"],
+        "steps": [
+            {"do": "캔버스 켜기", "where": "입력칸 아래 도구 버튼", "check": "입력칸 위에 캔버스 표시", "detail": "도구 버튼을 누르면 목록이 열립니다."},
+            {"do": "자료를 한 줄로 부탁하기", "where": "화면 아래 입력칸", "check": "오른쪽에 문서 칸이 열림", "detail": "주제와 장수를 같이 적습니다."},
+            {"do": "고칠 문장 다시 부탁하기", "where": "오른쪽 문서 칸", "check": "고친 문장만 바뀜", "detail": "바꿀 문장을 마우스로 긁고 부탁합니다."},
+        ],
+        "prompt": "[주제]로 발표 자료 초안을 만들어 줘.\n- 듣는 사람: [동료]\n- 장마다 제목과 핵심 세 줄\n- 마지막 장은 할 일 정리",
+        "prompt_situation": "회의 전날 발표 뼈대가 급할 때 씁니다.",
+        "example": "1장 오늘 이야기할 것\n2장 지금 상황\n3장 바꿀 점",
+        "trouble": [{"q": "캔버스가 안 보여요", "a": "화면을 새로 고친 뒤 도구 버튼을 다시 눌러 보세요."}],
+        "closing": "오늘은 다음 회의 주제 하나로 초안을 만들어 보세요. 한 번 해 보면 다음부터는 금방입니다.",
+        "tags": ["제미나이", "캔버스"],
+    }
+    for st in d["steps"]:
+        st["detail"] += " 처음에는 천천히 한 칸씩 눌러 보시면 됩니다. 화면이 조금 달라 보여도 같은 자리에 같은 버튼이 있습니다. 잘 모르겠으면 한 단계 앞으로 돌아가서 다시 해 보세요."
+    d.update(over)
+    return d
+
+
+def test_guide_shape_and_claims():
+    d = naver_post.clean_guide(guide_draft())
+    assert naver_post.check_guide(d) == []
+    assert naver_post.find_claims(naver_post.guide_text(d)) == []
+    bad = naver_post.clean_guide(guide_draft(steps=guide_draft()["steps"][:2], prompt=""))
+    probs = naver_post.check_guide(bad)
+    assert "단계 수(2)" in probs and "복붙 지시문 없음" in probs
+
+
+def test_write_guide_fails_closed_on_made_up_price():
+    priced = guide_draft(what_new=guide_draft()["what_new"] + " 한 달 29,000원입니다.")
+    assert naver_post.write_guide(keyword="제미나이 사용법", llm=lambda p: dict(priced)) is None
+    news = {"title": "제미나이 캔버스 출시", "summary": ""}
+    ok = naver_post.write_guide(news=news, notes="요금은 한 달 29,000원", llm=lambda p: dict(priced))
+    assert ok and ok["tool"] == "제미나이"
+
+
+def test_research_rejects_unsuitable_news():
+    news = {"title": "기업용 AI 출시", "summary": ""}
+    assert naver_post.research_news(news, search=lambda p: ("부적합\n기업 전용", ["a.com"])) == (None, [])
+    notes = "1. 기능 이름\n" + "설명 " * 120
+    assert naver_post.research_news(news, search=lambda p: (notes, ["openai.com"])) == (notes, ["openai.com"])
+
+
+def test_guide_html_puts_step_images_and_copyable_prompt():
+    d = naver_post.clean_guide(guide_draft())
+    imgs = {"cover": "https://x/c.jpg", "step1": "https://x/1.jpg", "step2": "https://x/2.jpg",
+            "step3": "https://x/3.jpg", "prompt": "https://x/p.jpg", "summary": "https://x/s.jpg"}
+    out = naver_post.build_guide_html(d, imgs, ["openai.com"])
+    assert out.index("c.jpg") < out.index("1단계") < out.index("1.jpg") < out.index("2단계")
+    assert "<blockquote>[주제]로 발표 자료" in out and "참고한 곳: openai.com" in out
+    assert out.count("<img") == 6
+    assert "■ 2단계. 자료를 한 줄로 부탁하기" in naver_post.build_guide_text(d)
+
+
+def test_guide_images_are_wide(tmp_path):
+    import naver_cards
+    from PIL import Image
+    d = naver_post.clean_guide(guide_draft())
+    made = naver_cards.make_all(d, str(tmp_path), "t")
+    assert [r for r, _ in made] == ["cover", "step1", "step2", "step3", "prompt", "summary"]
+    assert all(Image.open(p).size == (1280, 720) for _, p in made)
