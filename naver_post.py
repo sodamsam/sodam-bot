@@ -389,13 +389,13 @@ GUIDE_RULES = """
 규칙
 - title: 사람들이 검색할 도구·기능 이름을 넣고 40자 이내. 나이·'교시' 같은 말은 넣지 않는다.
 - tool: 도구 이름만(예: 챗GPT, 클로드, 제미나이) 10자 이내.
-- what_new: 무엇을 할 수 있게 되는지 2~3문장.
+- what_new: 무엇을 할 수 있게 되는지 2~3문장. 새 기능이면 첫 문장에 기능 이름(영어 원래 이름도 괄호로)을 넣고, 누가 쓸 수 있는지는 근거에 적힌 그대로 쓰거나 없으면 "이용 조건은 공식 안내를 확인해 주세요"라고 쓴다.
 - when_to_use: 이럴 때 쓰는 상황 3개(각 25자 이내).
 - ready: 준비물 1~3개(각 25자 이내).
 - steps: {min_steps}~{max_steps}단계. 각 단계는
     do(무엇을 하나, 20자 이내, '~하기'로 끝냄),
     where(화면 어디서 무엇을 누르는지, 40자 이내),
-    check(이렇게 되면 성공, 35자 이내),
+    check(이렇게 되면 성공, 35자 이내 — '확인해 보세요'가 아니라 화면에 무엇이 보이는지),
     detail(본문 설명 1~2문장).
   건너뛰는 단계 없이, 처음 화면을 여는 것부터 결과를 확인하는 것까지.
 - prompt: 독자가 그대로 복사해 쓸 지시문 1개(4~7줄, 바꿀 곳은 [대괄호]).
@@ -669,6 +669,8 @@ def main():
             notes = str(judge.get("notes", ""))
             sources = [f"{update['service']} 공식 업데이트 안내({update['date']})"]
             draft = write_guide(news=news, notes=notes)
+            if judge.get("feature"):
+                label = f"새로 나온 기능 · {str(judge['feature']).strip()[:16]}"
     except Exception as e:
         print(f"[따라하기] 새 기능 찾기 실패: {e}")
     # 2순위: 많이 찾는 검색어로 같은 형식
