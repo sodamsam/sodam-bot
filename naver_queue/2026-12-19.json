@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-19",
+  "date": "2026-12-19",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "새로 나온 기능 · 음성·화면 공유 기능",
+  "keyword": "",
+  "source_title": "[챗GPT] Live 1.2, video, and screen sharing in ChatGPT Voice",
+  "sources": [
+    "챗GPT 공식 업데이트 안내(2026-12-18)"
+  ],
+  "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "title": "챗GPT 음성 대화로 화면 공유하고 대화하기",
+  "html": "<p>챗GPT 음성 기능에 라이브 1.2(Live 1.2)가 적용되었습니다. 플러스와 프로 요금제를 쓰면 음성 대화 중에 내 휴대폰 화면이나 카메라를 보여줄 수 있습니다. 자세한 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 메뉴판을 보며 추천을 받을 때<br>· 복잡한 서류를 화면으로 띄울 때<br>· 사진을 보며 바로 질문할 때</p>\n<h3>준비물</h3>\n<p>· 스마트폰에 설치된 챗GPT 앱<br>· 최신 버전으로 앱 업데이트</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 챗GPT 앱 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 스마트폰 화면에서 챗GPT 아이콘을 누름</p>\n<p>저도 처음에는 화면이 낯설었지만 아이콘만 누르면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 새 대화 화면이 나타남</p>\n<h3>2단계. 음성 대화 시작하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 입력창 옆에 있는 음성 모양 아이콘을 누름</p>\n<p>목소리로 대화를 나눌 수 있는 상태가 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 동그란 파란색 대화 화면으로 바뀜</p>\n<h3>3단계. 화면이나 카메라 켜기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 음성 대화 화면 안의 카메라나 화면 공유 버튼을 누름</p>\n<p>플러스와 프로 요금제에서 바로 쓸 수 있습니다.</p>\n<p>✔ 이렇게 되면 성공: 내 휴대폰 화면이나 카메라가 챗GPT와 연결됨</p>\n<h3>4단계. 말로 질문하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_4step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면을 보여주면서 궁금한 점을 편하게 말함</p>\n<p>복잡하게 글을 쓰지 않고 말로 편하게 물어보면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 챗GPT가 목소리로 대답함</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>식당에서 메뉴판을 비추며 채식 요리를 고를 때 이 지시문을 말로 사용합니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_8prompt.jpg\" alt=\"\"></p>\n<blockquote>스마트폰 카메라로 [메뉴판]을 보여줄게요.<br>이 중에서 채식 요리를 찾아주세요.<br>글씨가 작으니 천천히 읽어주세요.<br>제가 질문하면 목소리로 대답해 주세요.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>네, 메뉴판을 보고 있습니다. 오른쪽에 있는 두부샐러드가 채식 요리로 보입니다.</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 음성 버튼이 안 보여요<br>A. 앱을 최신 버전으로 업데이트했는지 확인해 보세요.</p>\n<p>Q. 화면 공유가 안 돼요<br>A. 플러스나 프로 요금제인지 그리고 앱을 쓰고 있는지 확인해 보세요.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_9summary.jpg\" alt=\"\"></p>\n<p>오늘 스마트폰에서 음성 대화 버튼을 한 번 눌러보세요.</p>\n<p>참고한 곳: 챗GPT 공식 업데이트 안내(2026-12-18)</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "챗GPT 음성 기능에 라이브 1.2(Live 1.2)가 적용되었습니다. 플러스와 프로 요금제를 쓰면 음성 대화 중에 내 휴대폰 화면이나 카메라를 보여줄 수 있습니다. 자세한 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 메뉴판을 보며 추천을 받을 때\n· 복잡한 서류를 화면으로 띄울 때\n· 사진을 보며 바로 질문할 때\n\n■ 준비물\n· 스마트폰에 설치된 챗GPT 앱\n· 최신 버전으로 앱 업데이트\n\n■ 1단계. 챗GPT 앱 열기\n화면 어디서: 스마트폰 화면에서 챗GPT 아이콘을 누름\n저도 처음에는 화면이 낯설었지만 아이콘만 누르면 됩니다.\n✔ 이렇게 되면 성공: 새 대화 화면이 나타남\n\n■ 2단계. 음성 대화 시작하기\n화면 어디서: 입력창 옆에 있는 음성 모양 아이콘을 누름\n목소리로 대화를 나눌 수 있는 상태가 됩니다.\n✔ 이렇게 되면 성공: 동그란 파란색 대화 화면으로 바뀜\n\n■ 3단계. 화면이나 카메라 켜기\n화면 어디서: 음성 대화 화면 안의 카메라나 화면 공유 버튼을 누름\n플러스와 프로 요금제에서 바로 쓸 수 있습니다.\n✔ 이렇게 되면 성공: 내 휴대폰 화면이나 카메라가 챗GPT와 연결됨\n\n■ 4단계. 말로 질문하기\n화면 어디서: 화면을 보여주면서 궁금한 점을 편하게 말함\n복잡하게 글을 쓰지 않고 말로 편하게 물어보면 됩니다.\n✔ 이렇게 되면 성공: 챗GPT가 목소리로 대답함\n\n■ 그대로 복사해서 쓰는 지시문\n스마트폰 카메라로 [메뉴판]을 보여줄게요.\n이 중에서 채식 요리를 찾아주세요.\n글씨가 작으니 천천히 읽어주세요.\n제가 질문하면 목소리로 대답해 주세요.\n\n■ 이렇게 나와요\n네, 메뉴판을 보고 있습니다. 오른쪽에 있는 두부샐러드가 채식 요리로 보입니다.\n\nQ. 음성 버튼이 안 보여요\nA. 앱을 최신 버전으로 업데이트했는지 확인해 보세요.\nQ. 화면 공유가 안 돼요\nA. 플러스나 프로 요금제인지 그리고 앱을 쓰고 있는지 확인해 보세요.\n\n오늘 스마트폰에서 음성 대화 버튼을 한 번 눌러보세요.\n\n참고한 곳: 챗GPT 공식 업데이트 안내(2026-12-18)\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "챗GPT",
+    "음성대화",
+    "화면공유",
+    "인공지능활용",
+    "스마트폰팁",
+    "소담쌤"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_4step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-19_9summary.jpg"
+  ],
+  "created": "2026-12-19T07:20:43+09:00"
+}
