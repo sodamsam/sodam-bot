@@ -181,6 +181,13 @@
       "kind": "guide",
       "keyword": "",
       "service": "챗GPT"
+    },
+    "2026-12-20": {
+      "id": "2026-12-20",
+      "title": "클로드 개인 금융 잔액 숨기는 법",
+      "kind": "guide",
+      "keyword": "",
+      "service": "클로드"
     }
   },
   "used_keywords": [
@@ -264,7 +271,9 @@
     "제미나이 에이전트로 여러 일 한 번에 맡기기",
     "[제미나이] Meet the new Gemini agent: personal, proactive, and powerful, now in one continuous conversation",
     "챗GPT 음성 대화로 화면 공유하고 대화하기",
-    "[챗GPT] Live 1.2, video, and screen sharing in ChatGPT Voice"
+    "[챗GPT] Live 1.2, video, and screen sharing in ChatGPT Voice",
+    "클로드 개인 금융 잔액 숨기는 법",
+    "[클로드] Privacy mode for Personal Finance is now available"
   ],
   "tried": {
     "2026-12-20": 1
@@ -272,6 +281,7 @@
   "used_updates": [
     "클로드|2026-12-17|Claude Sheets is now generally available",
     "제미나이|2026-12-14|Meet the new Gemini agent: personal, proactive, and powerful",
-    "챗GPT|2026-12-18|Live 1.2, video, and screen sharing in ChatGPT Voice"
+    "챗GPT|2026-12-18|Live 1.2, video, and screen sharing in ChatGPT Voice",
+    "클로드|2026-12-18|Privacy mode for Personal Finance is now available"
   ]
 }

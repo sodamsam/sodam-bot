@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-20",
+  "date": "2026-12-20",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "새로 나온 기능 · 개인 금융 프라이버시 모드",
+  "keyword": "",
+  "source_title": "[클로드] Privacy mode for Personal Finance is now available",
+  "sources": [
+    "클로드 공식 업데이트 안내(2026-12-18)"
+  ],
+  "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+  "title": "클로드 개인 금융 잔액 숨기는 법",
+  "html": "<p>개인 클로드(Claude Individual) 사용자라면 잔액이 주변에 노출되지 않도록 하는 개인 금융(Personal Finance) 베타 기능을 쓸 수 있죠. 화면에 내 돈이 바로 보이지 않아서 카페나 대중교통 안에서도 안심하고 열어볼 수 있습니다. 자세한 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 사람 많은 카페에서 가계를 볼 때<br>· 지하철에서 내 자산을 확인할 때<br>· 옆 사람에게 화면이 보일까 걱정될 때</p>\n<h3>준비물</h3>\n<p>· 개인 클로드(Claude Individual) 계정<br>· 인터넷이 되는 스마트폰이나 컴퓨터</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 클로드 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 스마트폰이나 컴퓨터에서 클로드 앱이나 웹사이트를 켬</p>\n<p>저도 마흔 넘어 처음 쓸 때 화면 여는 것부터 떨렸답니다. 평소에 쓰시던 브라우저로 편하게 들어오세요.</p>\n<p>✔ 이렇게 되면 성공: 대화 입력창이 있는 첫 화면이 나옴</p>\n<h3>2단계. 개인 금융 찾기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 메뉴나 설정에서 개인 금융(Personal Finance) 베타 항목을 찾음</p>\n<p>아직 시험 단계인 베타 버전이라 이름이 조금 다를 수 있어요. 차근차근 눈여겨보며 찾으시면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 베타 표시가 붙은 개인 금융 메뉴가 보임</p>\n<h3>3단계. 잔액 숨기기 켜기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 개인 금융 설정에서 잔액 숨김 기능을 누름</p>\n<p>이 버튼 하나만 눌러두면 주변 시선을 신경 쓰지 않아도 돼요.</p>\n<p>✔ 이렇게 되면 성공: 화면에 있던 구체적인 숫자가 가려지거나 별표로 바뀜</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>사람이 많은 곳에서 클로드로 자산 내역을 정리하고 싶을 때 이 문장을 그대로 복사해서 붙여넣으세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_8prompt.jpg\" alt=\"\"></p>\n<blockquote>내 가계부 정리를 도와줘.<br>다만 지금은 주변에 사람이 있으니 잔액 숫자가 직접 보이지 않도록 숨김 모드로 처리해서 항목별 합계만 먼저 보여줘.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>식비: 35만 원<br>교통비: 12만 원<br>고정 지출: 50만 원<br>(개인 금융 베타 기능으로 상세 잔액은 숨겨졌습니다)</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 기능이 안 보여요<br>A. 현재 개인 클로드 Individual 사용자에게만 열려 있는 베타 기능입니다. 계정 종류를 먼저 확인해 보세요.</p>\n<p>Q. 숫자가 그대로 나와요<br>A. 설정에서 잔액 숨김 단추가 제대로 켜졌는지 다시 한번 눌러서 확인해 보세요.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_9summary.jpg\" alt=\"\"></p>\n<p>지금 바로 화면을 켜고 개인 금융 설정을 눌러보세요.</p>\n<p>참고한 곳: 클로드 공식 업데이트 안내(2026-12-18)</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "개인 클로드(Claude Individual) 사용자라면 잔액이 주변에 노출되지 않도록 하는 개인 금융(Personal Finance) 베타 기능을 쓸 수 있죠. 화면에 내 돈이 바로 보이지 않아서 카페나 대중교통 안에서도 안심하고 열어볼 수 있습니다. 자세한 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 사람 많은 카페에서 가계를 볼 때\n· 지하철에서 내 자산을 확인할 때\n· 옆 사람에게 화면이 보일까 걱정될 때\n\n■ 준비물\n· 개인 클로드(Claude Individual) 계정\n· 인터넷이 되는 스마트폰이나 컴퓨터\n\n■ 1단계. 클로드 열기\n화면 어디서: 스마트폰이나 컴퓨터에서 클로드 앱이나 웹사이트를 켬\n저도 마흔 넘어 처음 쓸 때 화면 여는 것부터 떨렸답니다. 평소에 쓰시던 브라우저로 편하게 들어오세요.\n✔ 이렇게 되면 성공: 대화 입력창이 있는 첫 화면이 나옴\n\n■ 2단계. 개인 금융 찾기\n화면 어디서: 메뉴나 설정에서 개인 금융(Personal Finance) 베타 항목을 찾음\n아직 시험 단계인 베타 버전이라 이름이 조금 다를 수 있어요. 차근차근 눈여겨보며 찾으시면 됩니다.\n✔ 이렇게 되면 성공: 베타 표시가 붙은 개인 금융 메뉴가 보임\n\n■ 3단계. 잔액 숨기기 켜기\n화면 어디서: 개인 금융 설정에서 잔액 숨김 기능을 누름\n이 버튼 하나만 눌러두면 주변 시선을 신경 쓰지 않아도 돼요.\n✔ 이렇게 되면 성공: 화면에 있던 구체적인 숫자가 가려지거나 별표로 바뀜\n\n■ 그대로 복사해서 쓰는 지시문\n내 가계부 정리를 도와줘.\n다만 지금은 주변에 사람이 있으니 잔액 숫자가 직접 보이지 않도록 숨김 모드로 처리해서 항목별 합계만 먼저 보여줘.\n\n■ 이렇게 나와요\n식비: 35만 원\n교통비: 12만 원\n고정 지출: 50만 원\n(개인 금융 베타 기능으로 상세 잔액은 숨겨졌습니다)\n\nQ. 기능이 안 보여요\nA. 현재 개인 클로드 Individual 사용자에게만 열려 있는 베타 기능입니다. 계정 종류를 먼저 확인해 보세요.\nQ. 숫자가 그대로 나와요\nA. 설정에서 잔액 숨김 단추가 제대로 켜졌는지 다시 한번 눌러서 확인해 보세요.\n\n지금 바로 화면을 켜고 개인 금융 설정을 눌러보세요.\n\n참고한 곳: 클로드 공식 업데이트 안내(2026-12-18)\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "클로드",
+    "개인금융",
+    "잔액숨기기",
+    "프라이버시",
+    "인공지능",
+    "소담쌤"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-20_9summary.jpg"
+  ],
+  "created": "2026-12-20T07:02:04+09:00"
+}
