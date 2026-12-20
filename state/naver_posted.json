@@ -188,6 +188,13 @@
       "kind": "guide",
       "keyword": "",
       "service": "클로드"
+    },
+    "2026-12-21": {
+      "id": "2026-12-21",
+      "title": "ai 활용능력 키우기 기초 따라하기",
+      "kind": "guide",
+      "keyword": "ai 활용능력",
+      "service": ""
     }
   },
   "used_keywords": [
@@ -219,7 +226,8 @@
     "ai 활용법",
     "ai 활용",
     "챗GPT 프롬프트 그림",
-    "ai 활용 교육"
+    "ai 활용 교육",
+    "ai 활용능력"
   ],
   "used_titles": [
     "챗GPT 프롬프트 설정 방법 초보자 가이드",
@@ -273,7 +281,8 @@
     "챗GPT 음성 대화로 화면 공유하고 대화하기",
     "[챗GPT] Live 1.2, video, and screen sharing in ChatGPT Voice",
     "클로드 개인 금융 잔액 숨기는 법",
-    "[클로드] Privacy mode for Personal Finance is now available"
+    "[클로드] Privacy mode for Personal Finance is now available",
+    "ai 활용능력 키우기 기초 따라하기"
   ],
   "tried": {
     "2026-12-21": 1
