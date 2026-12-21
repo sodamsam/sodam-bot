@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-22",
+  "date": "2026-12-22",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "새로 나온 기능 · 챗GPT 채팅과 업무 탭 통합",
+  "keyword": "",
+  "source_title": "[챗GPT] Chat and Work are now in one place",
+  "sources": [
+    "챗GPT 공식 업데이트 안내(2026-12-14)"
+  ],
+  "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "title": "챗GPT 화면에서 대화와 작업 한 번에 쓰기",
+  "html": "<p>기존에 따로 나뉘어 있던 채팅과 작업 화면이 하나로 합쳐졌습니다. 이제 대화를 나누던 창에서 바로 파일을 만들거나 웹 검색을 할 수 있습니다. 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 자료를 찾으며 글을 쓸 때<br>· 파일을 수정하고 싶을 때<br>· 복잡한 계산을 맡길 때</p>\n<h3>준비물</h3>\n<p>· 챗GPT 로그인 화면<br>· 마우스나 손가락</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 챗GPT 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 컴퓨터나 휴대전화에서 챗GPT 화면을 켬</p>\n<p>평소에 쓰시던 챗GPT 주소로 접속해서 로그인해 주세요.</p>\n<p>✔ 이렇게 되면 성공: 새로운 대화창이 보임</p>\n<h3>2단계. 모델 이름 누르기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면 아래 글을 적는 칸 근처</p>\n<p>글을 적는 네모칸 안에서 현재 선택된 모델 이름을 누르면 조절 막대가 열립니다.</p>\n<p>✔ 이렇게 되면 성공: 조절 막대가 나타남</p>\n<h3>3단계. 추론 수준 고르기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 열린 조절 막대 위</p>\n<p>간단한 질문은 기본값으로 두고, 복잡한 일은 단계를 높여서 쓸 수 있습니다.</p>\n<p>✔ 이렇게 되면 성공: 원하는 수준으로 선택됨</p>\n<h3>4단계. 대화창에 내용 적기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_4step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면 아래 입력칸</p>\n<p>탭을 따로 누를 필요 없이 이 창 하나에 필요한 내용을 적으면 됩니다.</p>\n<p>✔ 이렇게 되면 성공: 내 글이 입력칸에 들어감</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>아이디어를 얻고 바로 글 초안을 작성하고 싶을 때 사용합니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_8prompt.jpg\" alt=\"\"></p>\n<blockquote>아래 내용을 바탕으로 블로그 글을 써 줘.<br><br>[주제]<br>봄철 건강 관리 방법<br><br>[내용]<br>1. 물 자주 마시기<br>2. 가벼운 산책하기<br>3. 제철 과일 챙겨 먹기</blockquote>\n<h3>이렇게 나와요</h3>\n<p>봄철에는 건조하기 쉬우므로 물을 자주 마시는 것이 좋습니다. 하루에 림 컵 이상 마시기를 목표로 해보세요.</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 모델 이름이 안 보여요<br>A. 글을 적는 네모칸 주변을 살펴보고 마우스로 살짝 눌러보세요.</p>\n<p>Q. 사용량이 궁금해요<br>A. 설정 메뉴의 사용량 안내를 누르면 남은 양을 볼 수 있습니다.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_9summary.jpg\" alt=\"\"></p>\n<p>오늘 화면을 켜서 입력칸 아래의 모델 이름을 한 번 눌러보세요.</p>\n<p>참고한 곳: 챗GPT 공식 업데이트 안내(2026-12-14)</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "기존에 따로 나뉘어 있던 채팅과 작업 화면이 하나로 합쳐졌습니다. 이제 대화를 나누던 창에서 바로 파일을 만들거나 웹 검색을 할 수 있습니다. 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 자료를 찾으며 글을 쓸 때\n· 파일을 수정하고 싶을 때\n· 복잡한 계산을 맡길 때\n\n■ 준비물\n· 챗GPT 로그인 화면\n· 마우스나 손가락\n\n■ 1단계. 챗GPT 열기\n화면 어디서: 컴퓨터나 휴대전화에서 챗GPT 화면을 켬\n평소에 쓰시던 챗GPT 주소로 접속해서 로그인해 주세요.\n✔ 이렇게 되면 성공: 새로운 대화창이 보임\n\n■ 2단계. 모델 이름 누르기\n화면 어디서: 화면 아래 글을 적는 칸 근처\n글을 적는 네모칸 안에서 현재 선택된 모델 이름을 누르면 조절 막대가 열립니다.\n✔ 이렇게 되면 성공: 조절 막대가 나타남\n\n■ 3단계. 추론 수준 고르기\n화면 어디서: 열린 조절 막대 위\n간단한 질문은 기본값으로 두고, 복잡한 일은 단계를 높여서 쓸 수 있습니다.\n✔ 이렇게 되면 성공: 원하는 수준으로 선택됨\n\n■ 4단계. 대화창에 내용 적기\n화면 어디서: 화면 아래 입력칸\n탭을 따로 누를 필요 없이 이 창 하나에 필요한 내용을 적으면 됩니다.\n✔ 이렇게 되면 성공: 내 글이 입력칸에 들어감\n\n■ 그대로 복사해서 쓰는 지시문\n아래 내용을 바탕으로 블로그 글을 써 줘.\n\n[주제]\n봄철 건강 관리 방법\n\n[내용]\n1. 물 자주 마시기\n2. 가벼운 산책하기\n3. 제철 과일 챙겨 먹기\n\n■ 이렇게 나와요\n봄철에는 건조하기 쉬우므로 물을 자주 마시는 것이 좋습니다. 하루에 림 컵 이상 마시기를 목표로 해보세요.\n\nQ. 모델 이름이 안 보여요\nA. 글을 적는 네모칸 주변을 살펴보고 마우스로 살짝 눌러보세요.\nQ. 사용량이 궁금해요\nA. 설정 메뉴의 사용량 안내를 누르면 남은 양을 볼 수 있습니다.\n\n오늘 화면을 켜서 입력칸 아래의 모델 이름을 한 번 눌러보세요.\n\n참고한 곳: 챗GPT 공식 업데이트 안내(2026-12-14)\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "챗GPT",
+    "인공지능활용",
+    "소담쌤",
+    "챗GPT사용법",
+    "업데이트",
+    "생성형AI",
+    "디지털배움"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_4step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-22_9summary.jpg"
+  ],
+  "created": "2026-12-22T03:51:14+09:00"
+}

@@ -195,6 +195,13 @@
       "kind": "guide",
       "keyword": "ai 활용능력",
       "service": ""
+    },
+    "2026-12-22": {
+      "id": "2026-12-22",
+      "title": "챗GPT 화면에서 대화와 작업 한 번에 쓰기",
+      "kind": "guide",
+      "keyword": "",
+      "service": "챗GPT"
     }
   },
   "used_keywords": [
@@ -282,7 +289,9 @@
     "[챗GPT] Live 1.2, video, and screen sharing in ChatGPT Voice",
     "클로드 개인 금융 잔액 숨기는 법",
     "[클로드] Privacy mode for Personal Finance is now available",
-    "ai 활용능력 키우기 기초 따라하기"
+    "ai 활용능력 키우기 기초 따라하기",
+    "챗GPT 화면에서 대화와 작업 한 번에 쓰기",
+    "[챗GPT] Chat and Work are now in one place"
   ],
   "tried": {
     "2026-12-22": 1
@@ -291,6 +300,7 @@
     "클로드|2026-12-17|Claude Sheets is now generally available",
     "제미나이|2026-12-14|Meet the new Gemini agent: personal, proactive, and powerful",
     "챗GPT|2026-12-18|Live 1.2, video, and screen sharing in ChatGPT Voice",
-    "클로드|2026-12-18|Privacy mode for Personal Finance is now available"
+    "클로드|2026-12-18|Privacy mode for Personal Finance is now available",
+    "챗GPT|2026-12-14|Chat and Work are now in one place"
   ]
 }
