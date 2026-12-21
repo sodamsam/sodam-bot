@@ -37,7 +37,10 @@ KEEP_IN_INDEX = 10
 
 # 자동완성을 물어볼 씨앗 말
 SEEDS = ["챗GPT 사용법", "챗GPT로", "챗GPT 프롬프트", "클로드 사용법", "제미나이 사용법",
-         "AI 활용", "AI로", "챗GPT", "클로드", "제미나이"]
+         "AI 활용", "AI로", "챗GPT", "클로드", "제미나이",
+         # 일거리 씨앗(12/21 추가): 기초 글쓰기 글만 반복되지 않게 실제 일에서 찾는 말을 넓힌다
+         "챗GPT 엑셀", "챗GPT 요약", "챗GPT 번역", "챗GPT 이메일", "챗GPT 사진", "AI 회의록",
+         "AI PPT", "제미나이 사진", "클로드 문서", "AI 블로그"]
 # 글감으로 좋은 말(업무·생활에서 바로 해볼 수 있는 것)
 GOOD_WORDS = ("사용법", "방법", "프롬프트", "엑셀", "PPT", "ppt", "보고서", "요약", "번역", "회의록", "메일",
               "이미지", "사진", "글쓰기", "블로그", "한글", "문서", "기획서", "자기소개서", "영어", "공부",
@@ -46,7 +49,11 @@ GOOD_WORDS = ("사용법", "방법", "프롬프트", "엑셀", "PPT", "ppt", "�
 BAD_WORDS = ("주가", "주식", "관련주", "투자", "코인", "탈옥", "우회", "크랙", "대필", "성인", "19", "해킹",
              "요금", "가격", "할인", "환불", "결제", "구독료", "무료", "오류", "먹통", "장애", "점검", "나무위키",
              "논란", "소송", "사망", "자살", "정치", "대통령", "선거", "로또", "당첨", "사주", "운세",
-             "로그인", "로그아웃", "탈퇴", "책", "강의", "사이트", "교육", "자격증", "학원")
+             "로그인", "로그아웃", "탈퇴", "책", "강의", "사이트", "교육", "자격증", "학원",
+             # 뜻 풀이·모음·시험 이름은 따라 하기 글이 안 된다(12/21 "ai 활용능력"이 자격시험 이름이었음)
+             "능력", "뜻", "모음", "공유", "도서", "추천", "자격")
+# 이것만 있으면 '기초 사용법' 글이 되풀이된다. 실제 일거리 말이 하나는 있어야 쓴다
+GENERIC_WORDS = ("사용법", "방법", "활용", "초보", "시작", "꿀팁", "가입", "설치")
 
 CLAIM_PATTERN = re.compile(
     r"\d[\d,]*\s*(?:만\s*원|원|명|개소|개월|건|퍼센트|%|배)"
@@ -96,12 +103,21 @@ def keyword_score(phrase):
         return 0
     if not 5 <= len(phrase) <= 24 or len(phrase.split()) < 2:
         return 0
+    if not task_words(phrase):
+        return 0
     return 1 + sum(2 for g in GOOD_WORDS if g in phrase)
+
+
+def task_words(phrase):
+    """검색어 속 실제 일거리 말(엑셀·요약·번역 등)."""
+    return {g.lower() for g in GOOD_WORDS if g not in GENERIC_WORDS and g.lower() in phrase.lower()}
 
 
 def pick_keyword(used_keywords, suggest=naver_suggest):
     """아직 안 쓴 검색어 중 점수가 가장 높은 것. 없으면 None."""
     used = {re.sub(r"\s", "", k) for k in used_keywords}
+    # 최근 5편과 같은 일거리면 점수를 깎아 주제가 돌아가게 한다
+    recent = set().union(*[task_words(k) for k in used_keywords[-5:]]) if used_keywords else set()
     best = None
     for order, seed in enumerate(SEEDS):
         try:
@@ -116,6 +132,7 @@ def pick_keyword(used_keywords, suggest=naver_suggest):
             s = keyword_score(ph)
             if s <= 0:
                 continue
+            s -= 3 * len(task_words(ph) & recent)
             key = (-s, order, rank)
             if best is None or key < best[0]:
                 best = (key, ph)
@@ -126,7 +143,7 @@ def pick_keyword(used_keywords, suggest=naver_suggest):
 
 PERSONA = """너는 '소담쌤'이다. 컴퓨터가 익숙하지 않은 40~60대에게 AI 활용법을 옆에서 차근차근 알려주는 다정한 강사다.
 말투: 부드러운 존댓말, 짧은 문장, 어려운 용어는 바로 우리말로 풀이. 과장·낚시·겁주기 금지.
-"저도 마흔 넘어 AI를 처음 배웠습니다"라는 사람의 눈높이로 쓴다."""
+늦게 AI를 배운 사람의 눈높이로 쓴다. "저도 마흔 넘어…" 같은 자기소개 문장은 글마다 되풀이하지 않는다."""
 PERSONA = PERSONA + "\n\n" + humanize.rules_prompt()
 
 HOWTO_PROMPT = PERSONA + """

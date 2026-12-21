@@ -89,12 +89,16 @@ def fetch_updates(days=14, today=None, get=None):
 
 JUDGE_PROMPT = """너는 40~60대 AI 초보에게 새 기능을 알려 주는 블로그의 편집자다.
 아래 [공식 업데이트]가 '한국에 사는 개인이 무료 계정이나 개인 유료 요금제로, PC 웹이나 휴대폰 앱에서 오늘 직접 써 볼 수 있는 기능'인지 판단해라.
-맞지 않는 예: 기업·팀·교육 관리자 전용, 개발자·API, 미국 등 특정 나라만, 출시 예정, 애플워치처럼 가진 사람이 드문 기기 전용.
+맞는 예: 무료 계정 기능, 챗GPT Plus·클로드 Pro·제미나이 유료처럼 개인이 결제하는 요금제 기능(유료라는 이유만으로 빼지 않는다).
+맞지 않는 예: 기업·팀·교육 관리자 전용, 개발자·API, 미국 등 특정 나라만, 출시 예정, 애플워치처럼 가진 사람이 드문 기기 전용,
+은행·카드·의료기관·쇼핑몰 연결처럼 나라마다 되는지가 다른데 공식 글에 한국에서 된다는 말이 없는 기능.
+공식 글이 기능 이름만 알리고 어디서 켜고 어떻게 쓰는지 적지 않았으면 따라 하기 글을 쓸 수 없으므로 suitable=false.
 
 JSON 하나로만 답하라.
 - suitable: true/false
 - reason: 한 문장
 - feature: 기능 이름(한국어, 20자 이내)
+- steps_known: 공식 글에 켜는 곳·쓰는 방법(메뉴, 버튼, 화면 위치 중 하나 이상)이 적혀 있으면 true
 - notes: suitable이면 공식 업데이트에 적힌 사실만 한국어로 정리(무엇이 됐나 / 누가 쓸 수 있나 / 켜고 쓰는 방법 / 주의할 점). 적혀 있지 않은 것은 '공식 안내에 없음'. 메뉴·버튼 이름은 원문 그대로 괄호에 함께 적는다.
 
 [공식 업데이트] {service} · {date}
@@ -117,16 +121,29 @@ def order_candidates(cands, last_service=""):
     return out
 
 
-def pick_update(used_keys, llm, items=None, max_checks=9, last_service=""):
+def pick_update(used_keys, llm, items=None, max_checks=12, last_service=""):
     """아직 안 다룬 업데이트 중 개인이 바로 써 볼 수 있는 것 1건. (item, judge) 또는 (None, None)."""
     items = items if items is not None else fetch_updates()
     used = set(used_keys)
     cands = [i for i in items if i["key"] not in used and not SKIP_RE.search(i["title"])]
     for it in order_candidates(cands, last_service)[:max_checks]:
-        try:
-            j = llm(JUDGE_PROMPT.format(**it))
-        except Exception as e:
-            print(f"[새 AI] 판단 실패: {e}")
+        j = None
+        for attempt in range(2):   # 무료 키는 가끔 503(붐빔)이 난다. 그때만 한 번 더 물어본다
+            try:
+                j = llm(JUDGE_PROMPT.format(**it))
+                break
+            except Exception as e:
+                msg = str(e)
+                print(f"[새 AI] 판단 실패({attempt + 1}/2): {msg[:120]}")
+                if "429" in msg:   # 하루 사용량이 바닥났다. 더 물으면 다른 글 몫까지 쓴다
+                    print("[새 AI] 무료 사용량이 바닥나 새 기능 찾기를 멈춥니다.")
+                    return None, None
+                if "503" not in msg and "500" not in msg:
+                    break
+        if j is None:
+            continue
+        if isinstance(j, dict) and j.get("suitable") and not j.get("steps_known"):
+            print(f"[새 AI] 제외: 「{it['title'][:50]}」 — 공식 글에 켜는 곳·쓰는 방법이 없어 따라 하기 단계를 지어내게 됨")
             continue
         if isinstance(j, dict) and j.get("suitable") and len(str(j.get("notes", ""))) >= 80:
             print(f"[새 AI] 선정: {it['service']} {it['date']} 「{it['title'][:50]}」")

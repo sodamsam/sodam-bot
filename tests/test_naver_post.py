@@ -138,7 +138,8 @@ def test_ai_updates_split_and_pick():
     seen = []
     def judge(p):
         seen.append(p)
-        return {"suitable": True, "reason": "ok", "feature": "클로드 시트", "notes": "무엇이 됐나: 표를 만들어 줌. " * 5}
+        return {"suitable": True, "reason": "ok", "feature": "클로드 시트", "steps_known": True,
+                "notes": "무엇이 됐나: 표를 만들어 줌. " * 5}
     it, j = ai_updates.pick_update([], judge, items=items)
     assert it["title"].startswith("Claude Sheets") and len(seen) == 1      # SDK는 판단 전에 걸러짐
     assert ai_updates.pick_update([it["key"]], judge, items=items) == (None, None)
@@ -176,3 +177,49 @@ def test_ai_updates_alternate_services():
 def test_guide_rejects_mixed_foreign_script():
     d = naver_post.clean_guide(guide_draft(what_new=guide_draft()["what_new"] + " 예산이나 트래ッカー를 만듭니다."))
     assert any("한국어가 아닌 글자" in p for p in naver_post.check_guide(d))
+
+
+def test_pick_update_skips_when_official_text_has_no_steps():
+    import ai_updates
+    items = [{"key": "k1", "service": "클로드", "date": "2026-12-18", "title": "Privacy mode for Personal Finance",
+              "body": "You can now open Personal Finance without showing balances.", "url": "u"}]
+    judge = lambda p: {"suitable": True, "reason": "ok", "feature": "잔액 숨김", "steps_known": False,
+                       "notes": "무엇이 됐나: 잔액을 숨김. " * 6}
+    assert ai_updates.pick_update([], judge, items=items) == (None, None)
+
+
+def test_pick_update_retries_once_on_busy_error():
+    import ai_updates
+    items = [{"key": "k1", "service": "클로드", "date": "2026-12-17", "title": "Claude Sheets", "body": "b", "url": "u"}]
+    calls = []
+    def judge(p):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("Gemini 호출 실패: 503")
+        return {"suitable": True, "reason": "ok", "feature": "시트", "steps_known": True, "notes": "켜는 곳: 왼쪽 메뉴. " * 9}
+    it, j = ai_updates.pick_update([], judge, items=items)
+    assert it["key"] == "k1" and len(calls) == 2
+
+
+def test_keyword_needs_a_real_task_word():
+    assert naver_post.keyword_score("ai 활용능력") == 0          # 자격시험 이름
+    assert naver_post.keyword_score("챗GPT 프롬프트 뜻") == 0
+    assert naver_post.keyword_score("ai 활용법 초보") == 0        # 일거리 말이 없음
+    assert naver_post.keyword_score("챗GPT 엑셀 수식") > 0
+
+
+def test_pick_keyword_rotates_away_from_recent_task():
+    fake = lambda seed: ["챗GPT 글쓰기 방법", "챗GPT 엑셀 정리"]
+    recent = ["ai 글쓰기 순서", "챗GPT 글쓰기 공식"]
+    assert naver_post.pick_keyword(recent, suggest=fake) == "챗GPT 엑셀 정리"
+
+
+def test_pick_update_stops_on_quota_error():
+    import ai_updates
+    items = [{"key": f"k{n}", "service": "클로드", "date": "2026-12-17", "title": f"T{n}", "body": "b", "url": "u"} for n in range(5)]
+    calls = []
+    def judge(p):
+        calls.append(1)
+        raise RuntimeError("Gemini 호출 실패: 429 quota")
+    assert ai_updates.pick_update([], judge, items=items) == (None, None)
+    assert len(calls) == 1
