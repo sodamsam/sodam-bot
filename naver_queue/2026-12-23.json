@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-23",
+  "date": "2026-12-23",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "많이 찾는 사용법",
+  "keyword": "클로드 문서 요약방법",
+  "source_title": "",
+  "sources": [],
+  "source_url": "",
+  "title": "클로드 문서 요약방법, 긴 글 읽기 어려울 때 쓰는 법",
+  "html": "<p>클로드(Claude)에 긴 글이나 문서를 올리면 핵심 내용만 간추려 줍니다. 10페이지가 넘는 보고서나 안내장도 몇 초 만에 세 줄로 줄여서 볼 수 있습니다. 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 길고 복잡한 계약서를 받았을 때<br>· 동창회 회칙이 너무 길게 느껴질 때<br>· 정부 지원금 안내문을 읽어야 할 때</p>\n<h3>준비물</h3>\n<p>· 인터넷이 되는 스마트폰이나 컴퓨터<br>· 요약하고 싶은 문서 파일이나 글</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 클로드 화면 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 인터넷 주소창에 claude.ai를 입력하고 접속하기</p>\n<p>처음 들어오셨다면 로그인 창이 보입니다. 가지고 계신 구글 이메일로 간단하게 시작할 수 있어요.</p>\n<p>✔ 이렇게 되면 성공: 화면 아래쪽에 글을 적는 네모난 빈칸이 보임</p>\n<h3>2단계. 문서 파일 올리기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 채팅창 왼쪽에 있는 클립 모양의 종이 묶음 아이콘 누르기</p>\n<p>글로 된 파일이나 사진을 고를 수 있는 작은 창이 뜹니다. 요약하고 싶은 문서를 찾아서 누르세요.</p>\n<p>✔ 이렇게 되면 성공: 내 컴퓨터나 스마트폰의 파일 선택 창이 열림</p>\n<h3>3단계. 요약 부탁하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 아래 입력칸에 원하는 요청을 적고 화살표 버튼 누르기</p>\n<p>파일이 올라간 것을 확인한 뒤에 글을 적습니다. 어려운 단어는 빼달라고 함께 적으면 더 쉽게 읽을 수 있어요.</p>\n<p>✔ 이렇게 되면 성공: 화면에 글이 촤르륵 나타나며 요약문이 적히기 시작함</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>긴 문서를 올린 뒤 바로 이 글을 입력칸에 붙여넣고 전송 버튼을 누릅니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_8prompt.jpg\" alt=\"\"></p>\n<blockquote>올려드린 문서를 읽고 아래 세 가지로 정리해 주세요.<br>1. 이 글의 가장 중요한 목적 한 문장<br>2. 내가 꼭 알아야 할 내용 세 가지<br>3. 앞으로 내가 해야 할 행동 하나<br>어려운 단어는 쉬운 우리말로 바꿔 주세요.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>1. 목적: 6월부터 주민센터에서 새로운 복지 혜택을 신청하라는 안내입니다.<br>2. 내용: 만 65세 이상 누구나 신청 가능합니다. 신분증과 통장을 가지고 방문해야 합니다. 신청 기간은 이번 달 말까지입니다.<br>3. 행동: 이번 주 안에 주민센터에 방문하기.</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 파일이 안 올라가요<br>A. 글자만 있는 PDF 파일이나 한글 파일인지 확인해 보세요. 너무 큰 사진 파일은 에러가 날 수 있어요.</p>\n<p>Q. 글씨가 너무 작아요<br>A. 인터넷 창을 켠 채로 자판의 컨트롤(Ctrl) 키를 누르고 마우스 가운데 바퀴를 위로 굴려보세요.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_9summary.jpg\" alt=\"\"></p>\n<p>오늘 받은 우편물이나 안내장 하나를 스마트폰으로 찍어서 클로드에 올려보세요.</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "클로드(Claude)에 긴 글이나 문서를 올리면 핵심 내용만 간추려 줍니다. 10페이지가 넘는 보고서나 안내장도 몇 초 만에 세 줄로 줄여서 볼 수 있습니다. 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 길고 복잡한 계약서를 받았을 때\n· 동창회 회칙이 너무 길게 느껴질 때\n· 정부 지원금 안내문을 읽어야 할 때\n\n■ 준비물\n· 인터넷이 되는 스마트폰이나 컴퓨터\n· 요약하고 싶은 문서 파일이나 글\n\n■ 1단계. 클로드 화면 열기\n화면 어디서: 인터넷 주소창에 claude.ai를 입력하고 접속하기\n처음 들어오셨다면 로그인 창이 보입니다. 가지고 계신 구글 이메일로 간단하게 시작할 수 있어요.\n✔ 이렇게 되면 성공: 화면 아래쪽에 글을 적는 네모난 빈칸이 보임\n\n■ 2단계. 문서 파일 올리기\n화면 어디서: 채팅창 왼쪽에 있는 클립 모양의 종이 묶음 아이콘 누르기\n글로 된 파일이나 사진을 고를 수 있는 작은 창이 뜹니다. 요약하고 싶은 문서를 찾아서 누르세요.\n✔ 이렇게 되면 성공: 내 컴퓨터나 스마트폰의 파일 선택 창이 열림\n\n■ 3단계. 요약 부탁하기\n화면 어디서: 아래 입력칸에 원하는 요청을 적고 화살표 버튼 누르기\n파일이 올라간 것을 확인한 뒤에 글을 적습니다. 어려운 단어는 빼달라고 함께 적으면 더 쉽게 읽을 수 있어요.\n✔ 이렇게 되면 성공: 화면에 글이 촤르륵 나타나며 요약문이 적히기 시작함\n\n■ 그대로 복사해서 쓰는 지시문\n올려드린 문서를 읽고 아래 세 가지로 정리해 주세요.\n1. 이 글의 가장 중요한 목적 한 문장\n2. 내가 꼭 알아야 할 내용 세 가지\n3. 앞으로 내가 해야 할 행동 하나\n어려운 단어는 쉬운 우리말로 바꿔 주세요.\n\n■ 이렇게 나와요\n1. 목적: 6월부터 주민센터에서 새로운 복지 혜택을 신청하라는 안내입니다.\n2. 내용: 만 65세 이상 누구나 신청 가능합니다. 신분증과 통장을 가지고 방문해야 합니다. 신청 기간은 이번 달 말까지입니다.\n3. 행동: 이번 주 안에 주민센터에 방문하기.\n\nQ. 파일이 안 올라가요\nA. 글자만 있는 PDF 파일이나 한글 파일인지 확인해 보세요. 너무 큰 사진 파일은 에러가 날 수 있어요.\nQ. 글씨가 너무 작아요\nA. 인터넷 창을 켠 채로 자판의 컨트롤(Ctrl) 키를 누르고 마우스 가운데 바퀴를 위로 굴려보세요.\n\n오늘 받은 우편물이나 안내장 하나를 스마트폰으로 찍어서 클로드에 올려보세요.\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "클로드",
+    "문서요약",
+    "인공지능활용",
+    "글읽기",
+    "시니어공부",
+    "디지털문해",
+    "소담쌤"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-23_9summary.jpg"
+  ],
+  "created": "2026-12-23T01:38:56+09:00"
+}

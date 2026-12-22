@@ -202,6 +202,13 @@
       "kind": "guide",
       "keyword": "",
       "service": "챗GPT"
+    },
+    "2026-12-23": {
+      "id": "2026-12-23",
+      "title": "클로드 문서 요약방법, 긴 글 읽기 어려울 때 쓰는 법",
+      "kind": "guide",
+      "keyword": "클로드 문서 요약방법",
+      "service": ""
     }
   },
   "used_keywords": [
@@ -234,7 +241,8 @@
     "ai 활용",
     "챗GPT 프롬프트 그림",
     "ai 활용 교육",
-    "ai 활용능력"
+    "ai 활용능력",
+    "클로드 문서 요약방법"
   ],
   "used_titles": [
     "챗GPT 프롬프트 설정 방법 초보자 가이드",
@@ -291,7 +299,8 @@
     "[클로드] Privacy mode for Personal Finance is now available",
     "ai 활용능력 키우기 기초 따라하기",
     "챗GPT 화면에서 대화와 작업 한 번에 쓰기",
-    "[챗GPT] Chat and Work are now in one place"
+    "[챗GPT] Chat and Work are now in one place",
+    "클로드 문서 요약방법, 긴 글 읽기 어려울 때 쓰는 법"
   ],
   "tried": {
     "2026-12-23": 1
