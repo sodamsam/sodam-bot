@@ -216,6 +216,13 @@
       "kind": "guide",
       "keyword": "챗 GPT엑셀연동방법",
       "service": ""
+    },
+    "2026-12-25": {
+      "id": "2026-12-25",
+      "title": "챗GPT에서 새로운 GPT-6.3 Astra 모델로 바꾸는 방법",
+      "kind": "guide",
+      "keyword": "",
+      "service": "챗GPT"
     }
   },
   "used_keywords": [
@@ -309,7 +316,9 @@
     "챗GPT 화면에서 대화와 작업 한 번에 쓰기",
     "[챗GPT] Chat and Work are now in one place",
     "클로드 문서 요약방법, 긴 글 읽기 어려울 때 쓰는 법",
-    "챗GPT 엑셀 연동 방법"
+    "챗GPT 엑셀 연동 방법",
+    "챗GPT에서 새로운 GPT-6.3 Astra 모델로 바꾸는 방법",
+    "[챗GPT] GPT-6.3 Astra in ChatGPT"
   ],
   "tried": {
     "2026-12-25": 1
@@ -319,6 +328,7 @@
     "제미나이|2026-12-14|Meet the new Gemini agent: personal, proactive, and powerful",
     "챗GPT|2026-12-18|Live 1.2, video, and screen sharing in ChatGPT Voice",
     "클로드|2026-12-18|Privacy mode for Personal Finance is now available",
-    "챗GPT|2026-12-14|Chat and Work are now in one place"
+    "챗GPT|2026-12-14|Chat and Work are now in one place",
+    "챗GPT|2026-12-11|GPT-6.3 Astra in ChatGPT"
   ]
 }
