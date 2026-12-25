@@ -223,6 +223,13 @@
       "kind": "guide",
       "keyword": "",
       "service": "챗GPT"
+    },
+    "2026-12-26": {
+      "id": "2026-12-26",
+      "title": "챗GPT 번역기 사용방법",
+      "kind": "guide",
+      "keyword": "챗GPT 번역기 사용방법",
+      "service": ""
     }
   },
   "used_keywords": [
@@ -257,7 +264,8 @@
     "ai 활용 교육",
     "ai 활용능력",
     "클로드 문서 요약방법",
-    "챗 GPT엑셀연동방법"
+    "챗 GPT엑셀연동방법",
+    "챗GPT 번역기 사용방법"
   ],
   "used_titles": [
     "챗GPT 프롬프트 설정 방법 초보자 가이드",
@@ -318,7 +326,8 @@
     "클로드 문서 요약방법, 긴 글 읽기 어려울 때 쓰는 법",
     "챗GPT 엑셀 연동 방법",
     "챗GPT에서 새로운 GPT-6.3 Astra 모델로 바꾸는 방법",
-    "[챗GPT] GPT-6.3 Astra in ChatGPT"
+    "[챗GPT] GPT-6.3 Astra in ChatGPT",
+    "챗GPT 번역기 사용방법"
   ],
   "tried": {
     "2026-12-26": 1
