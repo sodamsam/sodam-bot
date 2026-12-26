@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-27",
+  "date": "2026-12-27",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "새로 나온 기능 · 클로드 3D 빌드",
+  "keyword": "",
+  "source_title": "[클로드] Introducing Claude 3D Builds, now in beta",
+  "sources": [
+    "클로드 공식 업데이트 안내(2026-12-21)"
+  ],
+  "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+  "title": "클로드로 3D 모델 만들기",
+  "html": "<p>클로드에 3D 모델을 디자인하고 수정, 테스트, 제작할 수 있는 클로드 쓰리디 빌즈(Claude 3D Builds) 베타 기능이 추가되었습니다. 만들고 싶은 오브젝트를 글로 설명하면 클로드가 직접 3D 모델을 그려줍니다. 현재 베타 버전이며 Claude Individual 사용자라면 이용할 수 있습니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 만들고 싶은 물건 모양을 3D로 볼 때<br>· 입체적인 아이디어를 시각화할 때<br>· 오브젝트 디자인을 수정하고 싶을 때</p>\n<h3>준비물</h3>\n<p>· Claude Individual 계정<br>· 만들고 싶은 물건의 생김새 설명</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 클로드 화면 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 컴퓨터나 스마트폰 브라우저에서 클로드에 로그인하기</p>\n<p>평소 쓰시던 대로 클로드 홈페이지에 접속해서 로그인해 주세요. 입력창이 보이면 준비가 끝난 것입니다.</p>\n<p>✔ 이렇게 되면 성공: 대화 입력창이 화면에 나타남</p>\n<h3>2단계. 만들 물건 설명하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면 아래 대화 입력칸에 원하는 모양 적기</p>\n<p>만들고 싶은 오브젝트의 생김새를 글로 자세히 적어줍니다. 크기나 모양을 함께 적으면 더 좋습니다.</p>\n<p>✔ 이렇게 되면 성공: 입력한 내용이 채팅창에 올라감</p>\n<h3>3단계. 3D 모델 확인하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 클로드가 답장으로 보내준 화면 보기</p>\n<p>클로드가 설명을 읽고 디자인한 3D 모델을 보여줍니다. 모양이 잘 나왔는지 눈으로 확인해 보세요.</p>\n<p>✔ 이렇게 되면 성공: 입체적인 3D 모델이 화면에 나타남</p>\n<h3>4단계. 수정하고 테스트하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_4step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 채팅창에 추가로 수정할 부분 적기</p>\n<p>색상이나 크기를 바꾸고 싶다면 이어서 적어줍니다. 수정을 거쳐 원하는 형태로 완성해 나갑니다.</p>\n<p>✔ 이렇게 되면 성공: 요청한 대로 모델 모양이 바뀜</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>클로드에게 원하는 물건의 3D 모델 디자인을 처음 부탁할 때 씁니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_8prompt.jpg\" alt=\"\"></p>\n<blockquote>책상 위에 놓을 수 있는 작은 나무 의자 모양을 만들어 줘.<br>등받이는 격자 무늬로 하고 다리는 네 개로 해 줘.<br>이 디자인으로 3D 모델을 디자인하고 수정할 수 있게 보여 줘.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>네, 요청하신 내용을 바탕으로 책상용 나무 의자 3D 모델을 디자인해 드리겠습니다. 등받이 격자 무늬와 다리 네 개를 반영한 입체 모델입니다. 수정이 필요하면 말씀해 주세요.</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 3D 모델이 안 떠요<br>A. Claude Individual 사용자 계정으로 로그인했는지 확인해 주세요. 현재 베타 버전이라 계정 종류에 따라 다를 수 있습니다.</p>\n<p>Q. 모양이 생각과 달라요<br>A. 입력칸에 크기나 색상 같은 특징을 구체적으로 한 번 더 적어주면 원하는 모양으로 다시 그려줍니다.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_9summary.jpg\" alt=\"\"></p>\n<p>오늘 컴퓨터를 켜고 클로드에 들어가서 만들고 싶은 물건을 한 가지 적어보세요.</p>\n<p>참고한 곳: 클로드 공식 업데이트 안내(2026-12-21)</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "클로드에 3D 모델을 디자인하고 수정, 테스트, 제작할 수 있는 클로드 쓰리디 빌즈(Claude 3D Builds) 베타 기능이 추가되었습니다. 만들고 싶은 오브젝트를 글로 설명하면 클로드가 직접 3D 모델을 그려줍니다. 현재 베타 버전이며 Claude Individual 사용자라면 이용할 수 있습니다.\n\n■ 이럴 때 쓰세요\n· 만들고 싶은 물건 모양을 3D로 볼 때\n· 입체적인 아이디어를 시각화할 때\n· 오브젝트 디자인을 수정하고 싶을 때\n\n■ 준비물\n· Claude Individual 계정\n· 만들고 싶은 물건의 생김새 설명\n\n■ 1단계. 클로드 화면 열기\n화면 어디서: 컴퓨터나 스마트폰 브라우저에서 클로드에 로그인하기\n평소 쓰시던 대로 클로드 홈페이지에 접속해서 로그인해 주세요. 입력창이 보이면 준비가 끝난 것입니다.\n✔ 이렇게 되면 성공: 대화 입력창이 화면에 나타남\n\n■ 2단계. 만들 물건 설명하기\n화면 어디서: 화면 아래 대화 입력칸에 원하는 모양 적기\n만들고 싶은 오브젝트의 생김새를 글로 자세히 적어줍니다. 크기나 모양을 함께 적으면 더 좋습니다.\n✔ 이렇게 되면 성공: 입력한 내용이 채팅창에 올라감\n\n■ 3단계. 3D 모델 확인하기\n화면 어디서: 클로드가 답장으로 보내준 화면 보기\n클로드가 설명을 읽고 디자인한 3D 모델을 보여줍니다. 모양이 잘 나왔는지 눈으로 확인해 보세요.\n✔ 이렇게 되면 성공: 입체적인 3D 모델이 화면에 나타남\n\n■ 4단계. 수정하고 테스트하기\n화면 어디서: 채팅창에 추가로 수정할 부분 적기\n색상이나 크기를 바꾸고 싶다면 이어서 적어줍니다. 수정을 거쳐 원하는 형태로 완성해 나갑니다.\n✔ 이렇게 되면 성공: 요청한 대로 모델 모양이 바뀜\n\n■ 그대로 복사해서 쓰는 지시문\n책상 위에 놓을 수 있는 작은 나무 의자 모양을 만들어 줘.\n등받이는 격자 무늬로 하고 다리는 네 개로 해 줘.\n이 디자인으로 3D 모델을 디자인하고 수정할 수 있게 보여 줘.\n\n■ 이렇게 나와요\n네, 요청하신 내용을 바탕으로 책상용 나무 의자 3D 모델을 디자인해 드리겠습니다. 등받이 격자 무늬와 다리 네 개를 반영한 입체 모델입니다. 수정이 필요하면 말씀해 주세요.\n\nQ. 3D 모델이 안 떠요\nA. Claude Individual 사용자 계정으로 로그인했는지 확인해 주세요. 현재 베타 버전이라 계정 종류에 따라 다를 수 있습니다.\nQ. 모양이 생각과 달라요\nA. 입력칸에 크기나 색상 같은 특징을 구체적으로 한 번 더 적어주면 원하는 모양으로 다시 그려줍니다.\n\n오늘 컴퓨터를 켜고 클로드에 들어가서 만들고 싶은 물건을 한 가지 적어보세요.\n\n참고한 곳: 클로드 공식 업데이트 안내(2026-12-21)\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "클로드",
+    "3D모델",
+    "인공지능",
+    "디자인",
+    "베타기능",
+    "초보활용"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_4step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-27_9summary.jpg"
+  ],
+  "created": "2026-12-27T00:38:40+09:00"
+}

@@ -230,6 +230,13 @@
       "kind": "guide",
       "keyword": "챗GPT 번역기 사용방법",
       "service": ""
+    },
+    "2026-12-27": {
+      "id": "2026-12-27",
+      "title": "클로드로 3D 모델 만들기",
+      "kind": "guide",
+      "keyword": "",
+      "service": "클로드"
     }
   },
   "used_keywords": [
@@ -327,7 +334,9 @@
     "챗GPT 엑셀 연동 방법",
     "챗GPT에서 새로운 GPT-6.3 Astra 모델로 바꾸는 방법",
     "[챗GPT] GPT-6.3 Astra in ChatGPT",
-    "챗GPT 번역기 사용방법"
+    "챗GPT 번역기 사용방법",
+    "클로드로 3D 모델 만들기",
+    "[클로드] Introducing Claude 3D Builds, now in beta"
   ],
   "tried": {
     "2026-12-27": 1
@@ -338,6 +347,7 @@
     "챗GPT|2026-12-18|Live 1.2, video, and screen sharing in ChatGPT Voice",
     "클로드|2026-12-18|Privacy mode for Personal Finance is now available",
     "챗GPT|2026-12-14|Chat and Work are now in one place",
-    "챗GPT|2026-12-11|GPT-6.3 Astra in ChatGPT"
+    "챗GPT|2026-12-11|GPT-6.3 Astra in ChatGPT",
+    "클로드|2026-12-21|Introducing Claude 3D Builds, now in beta"
   ]
 }
