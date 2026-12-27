@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-28",
+  "date": "2026-12-28",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "많이 찾는 사용법",
+  "keyword": "챗GPT 이메일 변경방법",
+  "source_title": "",
+  "sources": [],
+  "source_url": "",
+  "title": "챗GPT 이메일 변경방법",
+  "html": "<p>계정에 로그인된 이메일 주소를 다른 주소로 바꿀 수 있습니다. 아이디나 비밀번호를 잊었을 때를 대비해 자주 쓰는 메일로 묶어두는 기능입니다. 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 자주 안 쓰는 메일일 때<br>· 회사 메일에서 개인 메일로<br>· 로그인 메일을 바꿀 때</p>\n<h3>준비물</h3>\n<p>· 스마트폰이나 컴퓨터<br>· 새로 쓸 이메일 주소</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 설정 화면 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 화면 왼쪽 아래의 내 이름이나 프로필 사진을 누르고 설정 선택하기</p>\n<p>로그인이 되어 있는 상태에서 시작합니다. 왼쪽 아래 구석을 보면 내 이름이 보입니다.</p>\n<p>✔ 이렇게 되면 성공: 화면에 내 계정 정보가 적힌 창이 뜹니다</p>\n<h3>2단계. 이메일 주소 수정하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 설정 창에서 내 이메일 옆에 있는 연필 모양이나 수정 버튼 누르기</p>\n<p>기존에 쓰던 주소가 보입니다. 그 옆에 있는 수정 표시를 누르면 칸이 바뀝니다.</p>\n<p>✔ 이렇게 되면 성공: 이메일을 입력할 수 있는 빈칸이 나옵니다</p>\n<h3>3단계. 새 메일로 저장하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 바꿀 이메일을 적고 확인 버튼 누르기</p>\n<p>오타가 나지 않았는지 천천히 살펴봅니다. 다 적었다면 저장 버튼을 누릅니다.</p>\n<p>✔ 이렇게 되면 성공: 새 메일로 인증을 하라는 안내 문구가 나타납니다</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>인증 메일이 오지 않아 다음 단계로 넘어가지 못할 때 씁니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_8prompt.jpg\" alt=\"\"></p>\n<blockquote>이메일 변경 과정에서 메일함에 인증 메일이 오지 않을 때 어떻게 해야 하는지 알려주세요.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>스팸메일함이나 프로모션함을 확인해 보세요. 보낸 사람 주소를 다시 확인하는 것도 방법입니다.</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 수정 버튼이 안 보여요<br>A. 로그인이 풀렸을 수 있으니 화면을 새로고침하고 다시 로그인해 보세요.</p>\n<p>Q. 인증 메일이 안 와요<br>A. 메일함의 스팸 보관함이나 휴지통을 먼저 살펴봅니다.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_9summary.jpg\" alt=\"\"></p>\n<p>지금 바로 화면 왼쪽 아래를 눌러 설정 창을 열어보세요.</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "계정에 로그인된 이메일 주소를 다른 주소로 바꿀 수 있습니다. 아이디나 비밀번호를 잊었을 때를 대비해 자주 쓰는 메일로 묶어두는 기능입니다. 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 자주 안 쓰는 메일일 때\n· 회사 메일에서 개인 메일로\n· 로그인 메일을 바꿀 때\n\n■ 준비물\n· 스마트폰이나 컴퓨터\n· 새로 쓸 이메일 주소\n\n■ 1단계. 설정 화면 열기\n화면 어디서: 화면 왼쪽 아래의 내 이름이나 프로필 사진을 누르고 설정 선택하기\n로그인이 되어 있는 상태에서 시작합니다. 왼쪽 아래 구석을 보면 내 이름이 보입니다.\n✔ 이렇게 되면 성공: 화면에 내 계정 정보가 적힌 창이 뜹니다\n\n■ 2단계. 이메일 주소 수정하기\n화면 어디서: 설정 창에서 내 이메일 옆에 있는 연필 모양이나 수정 버튼 누르기\n기존에 쓰던 주소가 보입니다. 그 옆에 있는 수정 표시를 누르면 칸이 바뀝니다.\n✔ 이렇게 되면 성공: 이메일을 입력할 수 있는 빈칸이 나옵니다\n\n■ 3단계. 새 메일로 저장하기\n화면 어디서: 바꿀 이메일을 적고 확인 버튼 누르기\n오타가 나지 않았는지 천천히 살펴봅니다. 다 적었다면 저장 버튼을 누릅니다.\n✔ 이렇게 되면 성공: 새 메일로 인증을 하라는 안내 문구가 나타납니다\n\n■ 그대로 복사해서 쓰는 지시문\n이메일 변경 과정에서 메일함에 인증 메일이 오지 않을 때 어떻게 해야 하는지 알려주세요.\n\n■ 이렇게 나와요\n스팸메일함이나 프로모션함을 확인해 보세요. 보낸 사람 주소를 다시 확인하는 것도 방법입니다.\n\nQ. 수정 버튼이 안 보여요\nA. 로그인이 풀렸을 수 있으니 화면을 새로고침하고 다시 로그인해 보세요.\nQ. 인증 메일이 안 와요\nA. 메일함의 스팸 보관함이나 휴지통을 먼저 살펴봅니다.\n\n지금 바로 화면 왼쪽 아래를 눌러 설정 창을 열어보세요.\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "챗GPT",
+    "이메일변경",
+    "계정설정",
+    "챗GPT사용법",
+    "이메일수정",
+    "로그인정보"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-28_9summary.jpg"
+  ],
+  "created": "2026-12-28T01:01:30+09:00"
+}

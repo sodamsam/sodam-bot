@@ -237,6 +237,13 @@
       "kind": "guide",
       "keyword": "",
       "service": "클로드"
+    },
+    "2026-12-28": {
+      "id": "2026-12-28",
+      "title": "챗GPT 이메일 변경방법",
+      "kind": "guide",
+      "keyword": "챗GPT 이메일 변경방법",
+      "service": ""
     }
   },
   "used_keywords": [
@@ -272,7 +279,8 @@
     "ai 활용능력",
     "클로드 문서 요약방법",
     "챗 GPT엑셀연동방법",
-    "챗GPT 번역기 사용방법"
+    "챗GPT 번역기 사용방법",
+    "챗GPT 이메일 변경방법"
   ],
   "used_titles": [
     "챗GPT 프롬프트 설정 방법 초보자 가이드",
@@ -336,7 +344,8 @@
     "[챗GPT] GPT-6.3 Astra in ChatGPT",
     "챗GPT 번역기 사용방법",
     "클로드로 3D 모델 만들기",
-    "[클로드] Introducing Claude 3D Builds, now in beta"
+    "[클로드] Introducing Claude 3D Builds, now in beta",
+    "챗GPT 이메일 변경방법"
   ],
   "tried": {
     "2026-12-28": 1
