@@ -244,6 +244,13 @@
       "kind": "guide",
       "keyword": "챗GPT 이메일 변경방법",
       "service": ""
+    },
+    "2026-12-29": {
+      "id": "2026-12-29",
+      "title": "챗GPT 사진 프롬프트로 원하는 그림 만들기",
+      "kind": "guide",
+      "keyword": "챗GPT 사진 프롬프트",
+      "service": ""
     }
   },
   "used_keywords": [
@@ -280,7 +287,8 @@
     "클로드 문서 요약방법",
     "챗 GPT엑셀연동방법",
     "챗GPT 번역기 사용방법",
-    "챗GPT 이메일 변경방법"
+    "챗GPT 이메일 변경방법",
+    "챗GPT 사진 프롬프트"
   ],
   "used_titles": [
     "챗GPT 프롬프트 설정 방법 초보자 가이드",
@@ -345,7 +353,8 @@
     "챗GPT 번역기 사용방법",
     "클로드로 3D 모델 만들기",
     "[클로드] Introducing Claude 3D Builds, now in beta",
-    "챗GPT 이메일 변경방법"
+    "챗GPT 이메일 변경방법",
+    "챗GPT 사진 프롬프트로 원하는 그림 만들기"
   ],
   "tried": {
     "2026-12-29": 1
