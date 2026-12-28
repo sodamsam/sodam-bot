@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-11-28-evening": {
-      "time": "2026-11-28T19:00:47.602023+09:00",
-      "post_id": "18124550155943715",
-      "type": "engage"
-    },
     "2026-11-29": {
       "time": "2026-11-29T07:00:44.861140+09:00",
       "post_id": "18238028809323963",
@@ -315,6 +310,11 @@
       "time": "2026-12-28T07:01:15.342194+09:00",
       "post_id": "18118409588117124",
       "type": "howto"
+    },
+    "2026-12-28-evening": {
+      "time": "2026-12-28T18:40:17.580756+09:00",
+      "post_id": "18403647409226070",
+      "type": "card_prompt"
     }
   },
   "used_titles": [
@@ -417,7 +417,7 @@
   ],
   "cycle_index": 6,
   "prompt_seq": 4,
-  "cta_seq": 185,
+  "cta_seq": 186,
   "material_check": {
     "date": "2026-12-28",
     "has_material": false
@@ -475,7 +475,7 @@
   ],
   "corner_seq": {
     "mistake": 17,
-    "card_prompt": 13,
+    "card_prompt": 14,
     "term": 8,
     "tip": 8,
     "engage": 7
