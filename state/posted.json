@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-11-29-evening": {
-      "time": "2026-11-29T19:00:44.690379+09:00",
-      "post_id": "18095504990210645",
-      "type": "mistake"
-    },
     "2026-11-30": {
       "time": "2026-11-30T07:00:43.034456+09:00",
       "post_id": "18138542809663442",
@@ -314,6 +309,11 @@
       "time": "2026-12-29T07:00:59.761042+09:00",
       "post_id": "18133181756316109",
       "type": "briefing"
+    },
+    "2026-12-29-evening": {
+      "time": "2026-12-29T19:01:07.879431+09:00",
+      "post_id": "17980961475231753",
+      "type": "term"
     }
   },
   "used_titles": [
@@ -416,7 +416,7 @@
   ],
   "cycle_index": 6,
   "prompt_seq": 4,
-  "cta_seq": 187,
+  "cta_seq": 188,
   "material_check": {
     "date": "2026-12-28",
     "has_material": false
@@ -475,7 +475,7 @@
   "corner_seq": {
     "mistake": 17,
     "card_prompt": 14,
-    "term": 8,
+    "term": 9,
     "tip": 8,
     "engage": 7
   },
