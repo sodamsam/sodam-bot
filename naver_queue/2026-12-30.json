@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-30",
+  "date": "2026-12-30",
+  "kind": "guide",
+  "series": "소담쌤 따라하기",
+  "label": "많이 찾는 사용법",
+  "keyword": "ai 회의록 정리",
+  "source_title": "",
+  "sources": [],
+  "source_url": "",
+  "title": "AI 회의록 정리, 스마트폰으로 녹음해서 3분 만에 글자로 바꾸기",
+  "html": "<p>스마트폰으로 녹음한 음성을 챗GPT에 올리면 자동으로 글자로 적고 회의록까지 정리해 줍니다. 이용 조건은 공식 안내를 확인해 주세요.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_0cover.jpg\" alt=\"\"></p>\n<h3>이럴 때 쓰세요</h3>\n<p>· 모임에서 녹음한 내용을 글자로 바꿀 때<br>· 긴 대화 내용을 핵심만 요약하고 싶을 때<br>· 회의록을 깔끔한 문서로 만들고 싶을 때</p>\n<h3>준비물</h3>\n<p>· 스마트폰에 녹음된 음성 파일<br>· 스마트폰에 설치된 챗GPT 앱</p>\n<h3>보면서 따라 하기</h3>\n<h3>1단계. 챗GPT 앱 열기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_1step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 스마트폰 화면에서 챗GPT 아이콘을 누름</p>\n<p>평소에 자주 쓰는 메신저 앱을 켜듯 가볍게 터치해서 들어갑니다.</p>\n<p>✔ 이렇게 되면 성공: 새로운 대화창 화면이 열림</p>\n<h3>2단계. 음성 파일 첨부하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_2step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 채팅 입력창 옆에 있는 더하기나 클립 모양 아이콘을 누름</p>\n<p>목록에서 정리하고 싶은 녹음 파일을 찾아 선택합니다.</p>\n<p>✔ 이렇게 되면 성공: 휴대폰 파일 목록이나 앨범 선택 창이 뜸</p>\n<h3>3단계. 정리 지시문 넣기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_3step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 아래 글을 복사해서 입력창에 붙여넣고 보내기 버튼을 누름</p>\n<p>파일과 함께 아래에 적어둔 지시문을 같이 보내면 더 정확하게 정리해 줍니다.</p>\n<p>✔ 이렇게 되면 성공: AI가 답장을 쓰기 시작함</p>\n<h3>4단계. 결과 확인하기</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_4step.jpg\" alt=\"\"></p>\n<p>화면 어디서: 챗GPT가 글을 적어 내려가는 화면을 봄</p>\n<p>내용이 길면 잠시 기다렸다가 완성된 회의록을 읽어봅니다.</p>\n<p>✔ 이렇게 되면 성공: 녹음된 내용이 글자로 쭉 나타나고 핵심 요약이 아래에 뜸</p>\n<h3>그대로 복사해서 쓰는 지시문</h3>\n<p>녹음 파일을 첨부하고 바로 이 글을 붙여넣으면 됩니다.</p>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_8prompt.jpg\" alt=\"\"></p>\n<blockquote>첨부한 녹음 파일을 듣고 다음 순서로 정리해 주세요.<br>1. 전체 내용을 빠짐없이 글로 적어주세요.<br>2. 누구나 알아보기 쉽게 핵심 내용 세 가지로 요약해 주세요.<br>3. 앞으로 해야 할 일이나 정해진 결론을 아래에 따로 적어주세요.</blockquote>\n<h3>이렇게 나와요</h3>\n<p>1. 전체 대화 내용:<br>- 다음 주 모임 장소는 [장소이름]으로 정했습니다.<br>- 준비물은 각자 천 원씩 준비하기로 했습니다.<br><br>2. 핵심 요약:<br>- 다음 주 모임 장소 확정<br>- 준비물 안내<br><br>3. 할 일:<br>- 총무가 장소 예약하기</p>\n<h3>막히면 이렇게</h3>\n<p>Q. 파일이 너무 크다고 나와요<br>A. 녹음 파일이 너무 길면 10분 단위로 나눠서 올려보세요.</p>\n<p>Q. 글자가 이상하게 적혀요<br>A. 주변 소음이 심했던 파일은 AI가 정확히 듣지 못할 수 있습니다.</p>\n<h3>한눈에 정리</h3>\n<p><img src=\"https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_9summary.jpg\" alt=\"\"></p>\n<p>스마트폰에 있는 짧은 녹음 파일을 하나 골라서 지금 바로 글자로 바꿔보세요.</p>\n<p>소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소</p>",
+  "text": "스마트폰으로 녹음한 음성을 챗GPT에 올리면 자동으로 글자로 적고 회의록까지 정리해 줍니다. 이용 조건은 공식 안내를 확인해 주세요.\n\n■ 이럴 때 쓰세요\n· 모임에서 녹음한 내용을 글자로 바꿀 때\n· 긴 대화 내용을 핵심만 요약하고 싶을 때\n· 회의록을 깔끔한 문서로 만들고 싶을 때\n\n■ 준비물\n· 스마트폰에 녹음된 음성 파일\n· 스마트폰에 설치된 챗GPT 앱\n\n■ 1단계. 챗GPT 앱 열기\n화면 어디서: 스마트폰 화면에서 챗GPT 아이콘을 누름\n평소에 자주 쓰는 메신저 앱을 켜듯 가볍게 터치해서 들어갑니다.\n✔ 이렇게 되면 성공: 새로운 대화창 화면이 열림\n\n■ 2단계. 음성 파일 첨부하기\n화면 어디서: 채팅 입력창 옆에 있는 더하기나 클립 모양 아이콘을 누름\n목록에서 정리하고 싶은 녹음 파일을 찾아 선택합니다.\n✔ 이렇게 되면 성공: 휴대폰 파일 목록이나 앨범 선택 창이 뜸\n\n■ 3단계. 정리 지시문 넣기\n화면 어디서: 아래 글을 복사해서 입력창에 붙여넣고 보내기 버튼을 누름\n파일과 함께 아래에 적어둔 지시문을 같이 보내면 더 정확하게 정리해 줍니다.\n✔ 이렇게 되면 성공: AI가 답장을 쓰기 시작함\n\n■ 4단계. 결과 확인하기\n화면 어디서: 챗GPT가 글을 적어 내려가는 화면을 봄\n내용이 길면 잠시 기다렸다가 완성된 회의록을 읽어봅니다.\n✔ 이렇게 되면 성공: 녹음된 내용이 글자로 쭉 나타나고 핵심 요약이 아래에 뜸\n\n■ 그대로 복사해서 쓰는 지시문\n첨부한 녹음 파일을 듣고 다음 순서로 정리해 주세요.\n1. 전체 내용을 빠짐없이 글로 적어주세요.\n2. 누구나 알아보기 쉽게 핵심 내용 세 가지로 요약해 주세요.\n3. 앞으로 해야 할 일이나 정해진 결론을 아래에 따로 적어주세요.\n\n■ 이렇게 나와요\n1. 전체 대화 내용:\n- 다음 주 모임 장소는 [장소이름]으로 정했습니다.\n- 준비물은 각자 천 원씩 준비하기로 했습니다.\n\n2. 핵심 요약:\n- 다음 주 모임 장소 확정\n- 준비물 안내\n\n3. 할 일:\n- 총무가 장소 예약하기\n\nQ. 파일이 너무 크다고 나와요\nA. 녹음 파일이 너무 길면 10분 단위로 나눠서 올려보세요.\nQ. 글자가 이상하게 적혀요\nA. 주변 소음이 심했던 파일은 AI가 정확히 듣지 못할 수 있습니다.\n\n스마트폰에 있는 짧은 녹음 파일을 하나 골라서 지금 바로 글자로 바꿔보세요.\n\n소담쌤 · 가장 쉬운 AI 활용법 · 왕초보도 오늘 바로 쓰는 AI 안내소",
+  "tags": [
+    "AI회의록",
+    "챗GPT활용",
+    "녹음파일요약",
+    "음성변환",
+    "회의록정리",
+    "스마트폰기능",
+    "소담쌤"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_0cover.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_1step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_2step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_3step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_4step.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_8prompt.jpg",
+    "https://raw.githubusercontent.com/sodamsam/sodam-bot/main/cards/naver_2026-12-30_9summary.jpg"
+  ],
+  "created": "2026-12-30T07:02:15+09:00"
+}
