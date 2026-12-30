@@ -45,6 +45,7 @@ jobs:
 
       - name: 네이버 블로그 글·이미지 만들기
         env:
+          CARDS_TOKEN: ${{ secrets.CARDS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

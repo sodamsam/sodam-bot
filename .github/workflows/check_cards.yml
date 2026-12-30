@@ -1,0 +1,36 @@
+name: 그림 저장소 연결 시험
+
+# 스레드·인스타에는 아무것도 올리지 않는다. 카드 그림 한 장을 sodam-cards에 올려 공개 주소가 열리는지만 본다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 라이브러리 설치
+        run: pip install requests
+
+      - name: 그림 한 장 올려 보기
+        env:
+          CARDS_TOKEN: ${{ secrets.CARDS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import glob, os
+          import card_host
+          if not card_host.enabled():
+              raise SystemExit("CARDS_TOKEN이 없습니다. Secret 이름을 확인해 주세요.")
+          newest = sorted(glob.glob("cards/open_*/*.jpg"))[-1]
+          print("성공:", card_host.publish([newest], os.getcwd())[0])
+          PY

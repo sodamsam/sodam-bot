@@ -32,6 +32,7 @@ from zoneinfo import ZoneInfo
 import requests
 import feedparser
 
+import card_host
 import card_news
 import proofread
 import config
@@ -1004,6 +1005,8 @@ def _publish_card_files(local_paths):
     rel_paths = [os.path.relpath(p, repo_dir).replace(os.sep, "/") for p in local_paths]
     if _dry_run():
         return rel_paths
+    if card_host.enabled():      # 그림 전용 공개 저장소(소담봇 저장소는 비공개로 둘 수 있다)
+        return card_host.publish(local_paths, repo_dir)
     branch = os.environ.get("GITHUB_REF_NAME", "main")
 
     def run(*args, check=True):
@@ -1533,6 +1536,8 @@ def _publish_video_file(local_path):
     2순위는 raw.githubusercontent.com 이다.
     """
     raw_url = _publish_card_files([local_path])[0]
+    if card_host.enabled():
+        return [card_host.jsdelivr_url(raw_url), raw_url]
     repo_dir = os.path.dirname(os.path.abspath(__file__))
     rel = os.path.relpath(local_path, repo_dir).replace(os.sep, "/")
     owner_repo = os.environ.get("GITHUB_REPOSITORY", "sodamsam/sodam-bot")
