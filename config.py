@@ -69,3 +69,7 @@ def validate():
     ]
     if missing:
         raise SystemExit(f"[설정 오류] 다음 환경변수가 비어 있습니다: {', '.join(missing)}")
+
+# 네이버 「소담쌤 따라하기」 매일 글. 2026-12-30 소담쌤 결정으로 쉬는 중.
+# 다시 시작하려면 소담쌤 승인 뒤 True로 바꾼다(크롬 도우미의 자동 실행도 켜야 올라간다).
+NAVER_DAILY_ENABLED = False

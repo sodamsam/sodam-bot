@@ -698,6 +698,9 @@ def drop_index_date(date):
 
 
 def main():
+    if not config.NAVER_DAILY_ENABLED and not dry_run():
+        print("[네이버글] 매일 글을 쉬는 중입니다(config.NAVER_DAILY_ENABLED).")
+        return 0
     now = datetime.datetime.now(KST)
     date = now.date().isoformat()
     state = load_state()

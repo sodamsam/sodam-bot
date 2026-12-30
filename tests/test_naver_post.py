@@ -223,3 +223,15 @@ def test_pick_update_stops_on_quota_error():
         raise RuntimeError("Gemini 호출 실패: 429 quota")
     assert ai_updates.pick_update([], judge, items=items) == (None, None)
     assert len(calls) == 1
+
+
+def test_paused_daily_post_makes_nothing(monkeypatch):
+    """쉬는 중이면 강제 실행이어도 글을 만들거나 기록을 남기지 않는다."""
+    def boom(*a, **k):
+        raise AssertionError("쉬는 중에는 실행되면 안 됨")
+    monkeypatch.setattr(naver_post.config, "NAVER_DAILY_ENABLED", False)
+    monkeypatch.setenv("FORCE", "yes")
+    monkeypatch.delenv("DRY_RUN", raising=False)
+    for name in ("load_state", "save_json", "_commit_push"):
+        monkeypatch.setattr(naver_post, name, boom)
+    assert naver_post.main() == 0
