@@ -1,10 +1,5 @@
 {
   "posted": {
-    "2026-12-01-evening": {
-      "time": "2026-12-01T19:00:44.720841+09:00",
-      "post_id": "17972751717197554",
-      "type": "term"
-    },
     "2026-12-02": {
       "time": "2026-12-02T07:00:48.696876+09:00",
       "post_id": "18201298525396918",
@@ -313,6 +308,13 @@
       "type": "open",
       "instagram_id": "18111349868562108",
       "reel_id": "18096831968713879"
+    },
+    "2026-12-31-evening": {
+      "time": "2026-12-31T18:53:07.234036+09:00",
+      "post_id": "17966672541271111",
+      "type": "card_prompt",
+      "instagram_id": "18130509115693738",
+      "reel_id": "18085042094565569"
     }
   },
   "used_titles": [
@@ -415,7 +417,7 @@
   ],
   "cycle_index": 1,
   "prompt_seq": 4,
-  "cta_seq": 191,
+  "cta_seq": 192,
   "material_check": {
     "date": "2026-12-28",
     "has_material": false
@@ -473,7 +475,7 @@
   ],
   "corner_seq": {
     "mistake": 18,
-    "card_prompt": 14,
+    "card_prompt": 15,
     "term": 9,
     "tip": 8,
     "engage": 7
